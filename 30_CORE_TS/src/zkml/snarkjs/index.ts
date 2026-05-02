@@ -1,0 +1,1 @@
+export { SnarkjsProver } from './SnarkjsProver';

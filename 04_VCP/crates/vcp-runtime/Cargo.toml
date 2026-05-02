@@ -1,0 +1,17 @@
+[package]
+name = "vcp-runtime"
+description = "Cognition verification runtime: trace capture, replay, divergence detection, proof generation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+vcp-types = { workspace = true }
+vcp-commitment = { workspace = true }
+vcp-checkpoint = { workspace = true }
+sha2 = { workspace = true }
+ed25519-dalek = { workspace = true }
+serde = { workspace = true }
+rand = { workspace = true }
+thiserror = { workspace = true }

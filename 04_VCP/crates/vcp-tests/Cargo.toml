@@ -1,0 +1,41 @@
+[package]
+name = "vcp-tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "VCP integration and property tests — cross-crate verification"
+publish = false
+
+[dependencies]
+# All VCP crates
+vcp-types = { workspace = true }
+vcp-commitment = { workspace = true }
+vcp-canonical = { workspace = true }
+vcp-cognoprint = { workspace = true }
+vcp-checkpoint = { workspace = true }
+vcp-cmdag = { workspace = true }
+vcp-cascade = { workspace = true }
+vcp-temporal = { workspace = true }
+vcp-differential = { workspace = true }
+vcp-escalation = { workspace = true }
+vcp-physics = { workspace = true }
+vcp-wire = { workspace = true }
+vcp-audit = { workspace = true }
+vcp-verifier = { workspace = true }
+
+# External
+sha2 = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[[test]]
+name = "property"
+path = "tests/property.rs"

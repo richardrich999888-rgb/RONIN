@@ -1,0 +1,21 @@
+{
+  "name": "@aeon/kernel-adapter",
+  "version": "0.1.0",
+  "description": "AEON kernel adapter — subscribes to bus, feeds kernel stdin, publishes kernel stdout to bus",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@aeon/event-bus": "*",
+    "@aeon/event-schema": "*"
+  }
+}

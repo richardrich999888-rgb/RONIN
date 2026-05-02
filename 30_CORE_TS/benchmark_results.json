@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-03-12T17:31:04.552Z",
+  "platform": "darwin",
+  "nodeVersion": "v25.2.1",
+  "results": [
+    {
+      "name": "Sequential Writes",
+      "operations": 5000,
+      "duration": 59022,
+      "tps": 84.71417437565654,
+      "memoryDelta": 17.742942810058594
+    },
+    {
+      "name": "Batch Writes",
+      "operations": 5000,
+      "duration": 86,
+      "tps": 58139.534883720924,
+      "memoryDelta": 2.4498214721679688
+    },
+    {
+      "name": "Random Seeks",
+      "operations": 100,
+      "duration": 9,
+      "tps": 11111.111111111111,
+      "memoryDelta": 0,
+      "p50Latency": 0,
+      "p95Latency": 1,
+      "p99Latency": 1
+    },
+    {
+      "name": "Branch Creation",
+      "operations": 50,
+      "duration": 3,
+      "tps": 16666.666666666668,
+      "memoryDelta": 0
+    },
+    {
+      "name": "Concurrent Writes",
+      "operations": 1000,
+      "duration": 57,
+      "tps": 17543.85964912281,
+      "memoryDelta": 0
+    }
+  ]
+}

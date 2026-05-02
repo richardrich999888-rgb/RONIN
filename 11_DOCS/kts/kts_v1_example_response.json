@@ -1,0 +1,66 @@
+{
+  "version": "KTS/v1",
+  "decision": {
+    "trust_score": 0.712341,
+    "verdict": "HUMAN",
+    "confidence": 0.82311,
+    "risk_level": "LOW"
+  },
+  "explainability": {
+    "decision_basis": [
+      "Provenance score 0.82 - strong cryptographic chain verified",
+      "Entropy variance 0.41 consistent with human authorship",
+      "PRISM statistical analysis: repetition=0.22 structure=0.31 entropy=0.86"
+    ],
+    "evidence_block": {
+      "provenance": "PCE: strong provenance chain",
+      "entropy": "NECA: human-like entropy dynamics",
+      "statistical": "PRISM: low repetition, high entropy",
+      "consensus": "CCVL fusion agrees with policy-adjusted verdict"
+    },
+    "signals": {
+      "prism_score": 0.27451,
+      "neca_score": 0.41298,
+      "provenance_score": 0.82123,
+      "entropy_score": 0.86111,
+      "repetition_score": 0.22198,
+      "structure_score": 0.31222
+    }
+  },
+  "provenance": {
+    "source_type": "text",
+    "metadata_score": 0.82123,
+    "flags": {
+      "c2pa": false,
+      "signature": true,
+      "timestamp": true
+    }
+  },
+  "identity": {
+    "issuer": "6f7d6d4f-2570-49b7-a46b-3f07950486dd",
+    "delegation_chain": [],
+    "token_fingerprint": "981eb4f89cdce8a0405d887f98f5e17734b4ae4950a319f372aeef392fd8e5f5"
+  },
+  "proof": {
+    "content_hash": "3f76ed57690cbe72ce34d536d01d97f4035f2adf16d8f0d4f9adf50990593567",
+    "decision_hash": "cfd3f696f1308184f5eb0419d23f574e2c4166f42610c85452e5dd9c9f538daa",
+    "proof_hash": "b2f8427d655dc8f7b0050ec6d6f7a04d3f5eb09d72f4f652ebf48f3b179ca895",
+    "signature": "VbA+Rk0PVU9e9A2o6aXA05PE0nAB9t5WN7/9PM8xPtt1E0gPRhJ2xpeWs6f4fYh6aYM5s2p5MhYhjdK4Q3A3AA==",
+    "public_key": "W7yTn4FJKuUSmA6zYF5T6oo8wJ/RM4ZfO9O92M4A0zQ=",
+    "key_fingerprint": "bf8f3f8a3198692df019d5cbf8a7172b89af28a2d7c015bb790cc8d2b764de4e"
+  },
+  "audit": {
+    "trace_id": "7423f2e6-f9ee-4f5f-90b2-921846ca90ec",
+    "timestamp": "2026-03-23T12:14:55Z",
+    "chain_position": 5,
+    "entry_hash": "1b8892c91fded8df3dd81f5a8f6be7fb6922e4dd8fc503efcf5f26a87e8de9de",
+    "audit_log_ref": "http://chrono:8084/v1/trace/7423f2e6-f9ee-4f5f-90b2-921846ca90ec"
+  },
+  "policy": {
+    "policies_applied": [
+      "PROVENANCE_OVERRIDE: pce_score=0.821 > 0.80 - trust_score 0.6123 -> 0.7123"
+    ],
+    "safety_bias_triggered": false,
+    "override_reason": "PROVENANCE_OVERRIDE"
+  }
+}

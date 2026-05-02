@@ -1,0 +1,10 @@
+[package]
+name = "prism-detection"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Detection service adapter for PRISM EACD: mock/heuristic content analysis."
+
+[dependencies]
+prism-types = { path = "../prism-types" }
+prism-core = { path = "../prism-core" }

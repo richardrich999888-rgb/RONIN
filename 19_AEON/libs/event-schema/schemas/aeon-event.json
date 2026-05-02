@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aeon.protocol/event/1.0",
+  "title": "AEONEvent",
+  "description": "Canonical AEON protocol event. Immutable; supports deterministic replay.",
+  "type": "object",
+  "required": ["metadata", "type", "payload"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "decision_id",
+        "nonce",
+        "timestamp",
+        "payload_hash",
+        "protocol_version",
+        "origin_did",
+        "previous_event_hash"
+      ],
+      "properties": {
+        "event_id": { "type": "string", "minLength": 1 },
+        "decision_id": { "type": "string" },
+        "nonce": { "type": "integer", "minimum": 0 },
+        "timestamp": { "type": "integer" },
+        "payload_hash": { "type": "string" },
+        "protocol_version": { "type": "string" },
+        "origin_did": { "type": "string" },
+        "previous_event_hash": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "SIGNAL_RECEIVED",
+        "SIGNAL_VERIFIED",
+        "STATE_CHANGED",
+        "POLICY_DECISION",
+        "EXECUTION_ELIGIBLE",
+        "EXECUTE_ACTION",
+        "EXECUTION_CONFIRMED",
+        "EXECUTION_FAILED",
+        "RESOURCE_ACCOUNTED",
+        "LEDGER_APPENDED",
+        "TELEMETRY_CAPTURED",
+        "TIME_TICK"
+      ]
+    },
+    "payload": { "type": "object" }
+  },
+  "additionalProperties": false
+}

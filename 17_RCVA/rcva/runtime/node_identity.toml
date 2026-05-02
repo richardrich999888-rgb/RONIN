@@ -1,0 +1,12 @@
+# runtime/node_identity.toml — Node identity configuration (Phase 2).
+#
+# mode: "software" | "hardware"
+#   software — Ed25519 key stored at key_path with mode 0600.
+#   hardware — TPM 2.0 / external HSM.  Node refuses to start if hardware
+#              is absent.
+#
+# key_path: path to PEM private key file (software mode only).
+#   Created on first run.  Relative paths are resolved from the repo root.
+
+mode     = "software"
+key_path = "var/keys/node_identity.pem"

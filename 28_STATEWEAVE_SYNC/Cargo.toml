@@ -1,0 +1,12 @@
+[package]
+name = "stateweave-sync"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+stateweave-core = { path = "../stateweave-core" }
+rusqlite = { version = "0.31", features = ["bundled"] }
+zstd = "0.13"
+bloomfilter = "1.0"
+tokio = { version = "1.36", features = ["full"] }
+thiserror = "1.0"

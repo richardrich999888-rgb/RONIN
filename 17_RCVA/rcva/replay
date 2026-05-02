@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""
+Replay CLI — Task 1.5.
+
+Usage:
+  python3 replay <receipt-file> <input-bundle> <model-artefact>
+
+  receipt-file   : path to CBOR-encoded receipt file
+  input-bundle   : path to raw input text file (UTF-8)
+  model-artefact : path to the model/workload source file
+
+Output (one JSON line to stdout):
+  {"result": "ok"}
+  {"result": "mismatch", "reason": "<field>_hash"}
+  {"result": "refused",  "reason": "runtime_mismatch"}
+
+Exit codes: 0=ok, 1=mismatch, 2=refused, 3=error
+"""
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+from core.receipt.schema import decode_receipt, sha3_256
+
+
+def _runtime_hash() -> bytes:
+    ref = Path(__file__).parent / "runtime" / "reference" / "requirements.txt"
+    return sha3_256(ref.read_bytes())
+
+
+def _load_detect(model_path: Path):
+    spec = importlib.util.spec_from_file_location("prism_workload", model_path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.detect
+
+
+def _output_hash(result) -> bytes:
+    canonical = json.dumps(
+        {
+            "cape_score":     result.cape_score,
+            "eacd_score":     result.eacd_score,
+            "ensemble_score": result.ensemble_score,
+            "mpcv_score":     result.mpcv_score,
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return sha3_256(canonical)
+
+
+def _out(obj: dict, exit_code: int) -> int:
+    print(json.dumps(obj))
+    return exit_code
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 3:
+        print(
+            json.dumps({"result": "error", "reason": "usage: replay <receipt> <input> <model>"}),
+            file=sys.stderr,
+        )
+        return 3
+
+    receipt_path, input_path, model_path = Path(argv[0]), Path(argv[1]), Path(argv[2])
+
+    # Load and decode receipt
+    try:
+        receipt = decode_receipt(receipt_path.read_bytes())
+    except Exception as exc:
+        return _out({"result": "error", "reason": f"receipt decode: {exc}"}, 3)
+
+    # Check 1: runtime hash
+    current_runtime_hash = _runtime_hash()
+    if current_runtime_hash != receipt["runtime_hash"]:
+        return _out({"result": "refused", "reason": "runtime_mismatch"}, 2)
+
+    # Check 2: input hash
+    input_bytes = input_path.read_bytes()
+    if sha3_256(input_bytes) != receipt["input_hash"]:
+        return _out({"result": "mismatch", "reason": "input_hash"}, 1)
+
+    # Check 3: model hash
+    model_bytes = model_path.read_bytes()
+    if sha3_256(model_bytes) != receipt["model_hash"]:
+        return _out({"result": "mismatch", "reason": "model_hash"}, 1)
+
+    # Check 4: re-execute inference
+    try:
+        input_text = input_bytes.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return _out({"result": "error", "reason": f"input not valid UTF-8: {exc}"}, 3)
+    try:
+        detect = _load_detect(model_path)
+        result = detect(input_text)
+    except Exception as exc:
+        return _out({"result": "error", "reason": f"inference: {exc}"}, 3)
+
+    # Check 5: output hash
+    computed_output_hash = _output_hash(result)
+    if computed_output_hash != receipt["output_hash"]:
+        return _out({"result": "mismatch", "reason": "output_hash"}, 1)
+
+    return _out({"result": "ok"}, 0)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

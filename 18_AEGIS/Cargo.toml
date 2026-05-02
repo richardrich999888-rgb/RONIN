@@ -1,0 +1,25 @@
+[package]
+name = "aegis"
+version = "1.0.0"
+edition = "2021"
+authors = ["VANIAN TECHNOLOGIES PRIVATE LIMITED"]
+description = "AEGIS - Containment & Provability Shield for ASI Safety (Layer 7)"
+license = "Proprietary"
+repository = "https://github.com/vanian/kairon"
+
+[lib]
+name = "aegis"
+path = "src/lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+
+[features]
+default = []
+# Enable hardware sensor integration
+hardware-sensors = []
+# Enable cryptographic proofs
+crypto-proofs = []
+# Enable real-time monitoring
+realtime = []

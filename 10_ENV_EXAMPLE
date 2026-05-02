@@ -1,0 +1,31 @@
+# KAIRON Trust Pipeline — Environment Configuration
+# Copy to .env and fill in values before running docker compose.
+#
+# Generate HMAC_SECRET:  openssl rand -hex 32
+
+# ── REQUIRED ──────────────────────────────────────────────────────────────────
+
+# Shared HMAC secret for inter-service request signing.
+# All services must share this value. Rotate via rolling restart.
+HMAC_SECRET=
+
+# ── OPTIONAL: Ports ───────────────────────────────────────────────────────────
+
+GATEWAY_EXTERNAL_PORT=8000
+RUST_LOG=info
+
+# ── OPTIONAL: CCVL Weights (must sum to 1.0) ─────────────────────────────────
+
+CCVL_DET_WEIGHT=0.5
+CCVL_PROV_WEIGHT=0.3
+CCVL_WM_WEIGHT=0.2
+
+# ── OPTIONAL: CCVL Verdict Thresholds ────────────────────────────────────────
+# trust_score >= AUTHENTIC_THRESHOLD → AUTHENTIC
+# trust_score >= LIKELY_HUMAN_THRESHOLD → LIKELY_HUMAN
+# trust_score >= INCONCLUSIVE_THRESHOLD → INCONCLUSIVE
+# trust_score <  INCONCLUSIVE_THRESHOLD → AI_GENERATED
+
+CCVL_AUTHENTIC_THRESHOLD=0.80
+CCVL_LIKELY_HUMAN_THRESHOLD=0.55
+CCVL_INCONCLUSIVE_THRESHOLD=0.35

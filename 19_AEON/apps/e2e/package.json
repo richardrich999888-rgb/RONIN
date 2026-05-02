@@ -1,0 +1,26 @@
+{
+  "name": "@aeon/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AEON single-node E2E — signal → SIGNAL_RECEIVED → … → EXECUTION_CONFIRMED",
+  "type": "module",
+  "main": "dist/run.js",
+  "scripts": {
+    "build": "tsc",
+    "run": "node dist/run.js",
+    "e2e": "npm run build && node dist/run.js",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@aeon/event-bus": "*",
+    "@aeon/execution-runtime": "*",
+    "@aeon/kernel-adapter": "*",
+    "@aeon/policy-engine": "*",
+    "@aeon/signal-ingestion": "*",
+    "@aeon/verification": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

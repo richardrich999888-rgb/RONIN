@@ -1,0 +1,25 @@
+[package]
+name = "kinetic"
+version = "1.0.0"
+edition = "2021"
+authors = ["VANIAN TECHNOLOGIES PRIVATE LIMITED"]
+description = "KINETIC - Advanced Robotics Control Plane (Layer 4)"
+license = "Proprietary"
+repository = "https://github.com/vanian/kairon"
+
+[lib]
+name = "kinetic"
+path = "src/lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+
+[features]
+default = []
+# Enable ROS2 integration
+ros2 = []
+# Enable safety PLC hardware support
+safety-plc = []
+# Enable force/torque sensor support
+force-sensors = []

@@ -1,0 +1,19 @@
+{
+  "name": "@aeon/telemetry",
+  "version": "0.1.0",
+  "description": "AEON telemetry — event tap, metrics, traces; read-only, non-intrusive",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@aeon/event-schema": "*"
+  }
+}

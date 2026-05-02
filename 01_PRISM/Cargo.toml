@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/prism-types",
+    "crates/prism-core",
+    "crates/prism-crypto",
+    "crates/prism-entropy",
+    "crates/prism-storage",
+    "crates/prism-detection",
+    "crates/prism-test",
+    "crates/kairon-scenarios",
+    "crates/prism-c2pa",
+    "crates/prism-ccvl",
+    "crates/prism-wasm",
+    "crates/prism-pipeline",
+    "crates/kairon-scale-test",
+    "crates/kairon-api",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"

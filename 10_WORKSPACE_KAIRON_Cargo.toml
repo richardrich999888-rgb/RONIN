@@ -1,0 +1,26 @@
+[workspace]
+members = [
+    "contracts",
+    "services/eee",
+    "services/policy",
+    "services/gateway",
+    "services/aip",
+    "services/ccvl",
+    "services/vcp",
+    "services/chrono",
+    "services/pce",
+    "verification/kts-verify",
+    "services/kvs",
+    # AGE — Agent Governance Extension (10 subsystems)
+    "services/sentinel",
+    "services/pact",
+    "services/ledger",
+    "services/compass",
+    "services/arbiter",
+    "services/rewind",
+    "services/beacon",
+    "services/cradle",
+    "services/lineage",
+    "services/hive",
+]
+resolver = "2"

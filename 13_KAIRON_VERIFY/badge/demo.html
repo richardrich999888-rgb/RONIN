@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIRON Badge — Integration Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #06080f; color: #f0f2f8;
+            padding: 40px; max-width: 800px; margin: 0 auto;
+        }
+        h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+        .sub { color: #5a6480; font-size: 14px; margin-bottom: 48px; }
+        .demo-section { margin-bottom: 48px; }
+        .demo-label {
+            font-size: 12px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1px; color: #6385ff; margin-bottom: 16px;
+        }
+        .demo-row {
+            display: flex; align-items: center; gap: 24px;
+            margin-bottom: 20px;
+        }
+        .article-preview {
+            background: #111827; border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px; padding: 24px; margin-bottom: 12px;
+        }
+        .article-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+        .article-text { font-size: 13px; color: #8b95b0; line-height: 1.6; margin-bottom: 16px; }
+        code {
+            background: #111827; padding: 16px 20px; border-radius: 10px;
+            display: block; font-family: 'JetBrains Mono', monospace;
+            font-size: 12px; color: #8b95b0; line-height: 1.7;
+            border: 1px solid rgba(255,255,255,0.06);
+            overflow-x: auto; white-space: pre;
+        }
+        .code-label { font-size: 11px; color: #5a6480; margin-bottom: 6px; font-weight: 500; }
+        hr { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 48px 0; }
+    </style>
+</head>
+<body>
+    <h1>🛡️ KAIRON Badge — Integration Demo</h1>
+    <p class="sub">Drop a single script tag + div to add verifiable trust badges to any content.</p>
+
+    <!-- Demo 1: Human verified article -->
+    <div class="demo-section">
+        <div class="demo-label">Human-Verified Content</div>
+        <div class="article-preview">
+            <div class="article-title">Climate Report: 2026 Global Temperature Trends</div>
+            <div class="article-text">
+                Global average temperatures continued their upward trajectory in Q1 2026,
+                with the Arctic experiencing record-breaking warmth for the third consecutive year.
+                Data from the WMO confirms a 1.3°C increase over pre-industrial baselines...
+            </div>
+            <div data-kairon-badge
+                 data-trace-id="f47ac10b-58cc-4372-a567-0e02b2c3d479"
+                 data-verdict="HUMAN"
+                 data-confidence="0.96"
+                 data-theme="dark"></div>
+        </div>
+    </div>
+
+    <!-- Demo 2: AI detected -->
+    <div class="demo-section">
+        <div class="demo-label">AI-Detected Content</div>
+        <div class="article-preview">
+            <div class="article-title">The Future of Quantum Computing in Healthcare</div>
+            <div class="article-text">
+                Quantum computing stands poised to revolutionize healthcare through its
+                unprecedented ability to simulate molecular interactions at scale. Recent
+                advances in error correction have brought us closer to practical applications...
+            </div>
+            <div data-kairon-badge
+                 data-trace-id="a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+                 data-verdict="AI"
+                 data-confidence="0.91"
+                 data-theme="dark"></div>
+        </div>
+    </div>
+
+    <!-- Demo 3: Uncertain -->
+    <div class="demo-section">
+        <div class="demo-label">Uncertain — Needs Review</div>
+        <div class="article-preview">
+            <div class="article-title">Editorial: Why Remote Work Is Here to Stay</div>
+            <div class="article-text">
+                The pandemic fundamentally altered our relationship with the office.
+                Three years later, the data is clear: productivity hasn't suffered,
+                and employee satisfaction has measurably improved...
+            </div>
+            <div data-kairon-badge
+                 data-trace-id="c7d8e9f0-1234-5678-abcd-0123456789ab"
+                 data-verdict="UNCERTAIN"
+                 data-confidence="0.38"
+                 data-theme="dark"></div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Demo 4: Light theme + compact -->
+    <div class="demo-section">
+        <div class="demo-label">Light Theme (Compact)</div>
+        <div style="background: white; padding: 20px; border-radius: 12px; color: #1a1a1a;">
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Press Release: Q1 Earnings Report</div>
+            <div style="font-size: 13px; color: #6b7280; margin-bottom: 12px;">Verified for authenticity before distribution.</div>
+            <div data-kairon-badge
+                 data-trace-id="d9e0f123-4567-89ab-cdef-0123456789ab"
+                 data-verdict="HUMAN"
+                 data-confidence="0.99"
+                 data-theme="light"
+                 data-size="compact"></div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Integration Code -->
+    <div class="demo-section">
+        <div class="demo-label">Integration Code</div>
+        <div class="code-label">HTML (just 2 lines)</div>
+        <code>&lt;!-- 1. Add badge element where you want it --&gt;
+&lt;div data-kairon-badge
+     data-trace-id="YOUR_TRACE_ID"
+     data-verdict="HUMAN"
+     data-confidence="0.96"&gt;&lt;/div&gt;
+
+&lt;!-- 2. Load badge script (once, anywhere on page) --&gt;
+&lt;script src="https://cdn.kairon.io/badge/kairon-badge.js" async&gt;&lt;/script&gt;</code>
+    </div>
+
+    <div class="demo-section">
+        <div class="code-label">JavaScript (programmatic)</div>
+        <code>// Render badge programmatically
+KaironBadge.render(document.getElementById('my-badge'), {
+    traceId:    'f47ac10b-58cc-4372-a567-0e02b2c3d479',
+    verdict:    'HUMAN',
+    confidence: 0.96,
+    theme:      'dark',   // 'dark' or 'light'
+    size:       'default' // 'default' or 'compact'
+});</code>
+    </div>
+
+    <!-- Load badge script -->
+    <script src="kairon-badge.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+// AI-QBFT: AI Reputation Service Typed Interface (SLST L-boundary)
+//
+// This proto defines the ONLY communication channel between the
+// consensus engine (Rust) and the AI reputation service (Python).
+//
+// RULE 1 (SLST ENFORCEMENT):
+//   - AI and consensus run as SEPARATE OS PROCESSES
+//   - Communication ONLY via this gRPC interface
+//   - No shared memory, no shared files, no bypass
+//
+// Any parameter NOT in this proto is a Safety (S) parameter
+// that AI CANNOT influence.
+
+syntax = "proto3";
+
+package aiqbft.ai;
+
+option java_package = "com.aiqbft.ai";
+option go_package = "github.com/aiqbft/proto/ai";
+
+// ============================================================================
+// AI Reputation Service — LIVENESS parameters only
+// ============================================================================
+
+service AIReputationService {
+  // Fetch epoch-committed reputation scores.
+  // AI provides scores; consensus commits them via Merkle root at epoch start.
+  rpc GetReputationScores(EpochRequest) returns (ReputationResponse);
+
+  // Suggest a timeout for the current view.
+  // Consensus engine ALWAYS clamps to [T_MIN, T_MAX] — never trusts raw.
+  rpc SuggestTimeout(ViewContext) returns (TimeoutSuggestion);
+
+  // Report validator behavior observed during consensus.
+  // AI uses this to update its internal reputation model.
+  rpc ReportValidatorBehavior(BehaviorReport) returns (Ack);
+
+  // Health check for DMC mode manager.
+  // Consensus polls this to determine mode transitions.
+  rpc HealthCheck(HealthRequest) returns (HealthResponse);
+}
+
+// ============================================================================
+// Request / Response Messages
+// ============================================================================
+
+message EpochRequest {
+  uint64 epoch = 1;
+  // Validator IDs in canonical committee order.
+  repeated bytes validator_ids = 2;
+}
+
+message ReputationResponse {
+  uint64 epoch = 1;
+  // Per-validator scores in committee order. Range: [0.0, 1.0].
+  repeated double scores = 2;
+  // Merkle root over the scores (committed at epoch start).
+  bytes merkle_root = 3;
+}
+
+message ViewContext {
+  uint64 round = 1;
+  uint64 view = 2;
+  uint64 epoch = 3;
+  uint32 committee_size = 4;
+}
+
+message TimeoutSuggestion {
+  // Suggested timeout in milliseconds.
+  // Consensus engine clamps this to [timeout_min, timeout_max].
+  uint64 timeout_ms = 1;
+}
+
+message BehaviorReport {
+  bytes validator_id = 1;
+  uint64 round = 2;
+  uint64 view = 3;
+  BehaviorType behavior = 4;
+  // Optional evidence bytes (e.g., conflicting message hashes).
+  bytes evidence = 5;
+}
+
+enum BehaviorType {
+  BEHAVIOR_UNKNOWN = 0;
+  BEHAVIOR_TIMELY_PROPOSE = 1;
+  BEHAVIOR_TIMELY_VOTE = 2;
+  BEHAVIOR_LATE_VOTE = 3;
+  BEHAVIOR_MISSING_VOTE = 4;
+  BEHAVIOR_EQUIVOCATION = 5;       // Sent conflicting messages
+  BEHAVIOR_INVALID_VAIC = 6;       // Produced invalid VAIC
+}
+
+message Ack {
+  bool success = 1;
+}
+
+message HealthRequest {
+  uint64 epoch = 1;
+}
+
+message HealthResponse {
+  bool healthy = 1;
+  // Latency of the last inference call in milliseconds.
+  uint64 inference_latency_ms = 2;
+  // Fraction of validators with fresh reputation data.
+  double reputation_coverage = 3;
+  // Whether a simulated EBAI run with configured ALPHA passes entropy floor.
+  bool entropy_simulation_pass = 4;
+}
+
+// ============================================================================
+// SLST BOUNDARY PROOF
+//
+// AI CANNOT access via this interface:
+//   - quorum_threshold        (compile-time const in Rust SafetyParams)
+//   - commit_threshold         (compile-time const)
+//   - max_byzantine            (derived from validator_count)
+//   - dilithium_security_level (hardcoded to 3)
+//   - private keys             (HSM-encapsulated, never leave HSM)
+//   - commit messages          (not exposed via any RPC)
+//   - state transition guards  (compiled Rust, no RPC)
+//   - block finalization logic  (quorum.rs, safety.rs — pure domain logic)
+//
+// AI CAN influence via this interface:
+//   - Reputation scores        (affect leader selection weight via EBAI)
+//   - Timeout suggestions      (bounded by [T_MIN, T_MAX])
+//   - Behavior reports         (inform AI's internal model, no consensus effect)
+//
+// Code review checkpoint: verify no consensus code imports AI logic
+// except through this proto-generated gRPC client.
+// ============================================================================

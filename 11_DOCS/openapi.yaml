@@ -1,0 +1,522 @@
+openapi: "3.1.0"
+
+info:
+  title: KAIRON Trust Pipeline API
+  version: "1.0.0"
+  description: |
+    AI content authenticity verification pipeline.
+    © 2025 Vanian Technologies Private Limited. All rights reserved.
+
+    ## Pipeline Flow
+
+    ```
+    POST /v1/trust/evaluate
+      → AIP    (identity verification)
+      → PRISM  (AI-origin detection)
+      → CCVL   (cross-channel scoring)
+      → VCP    (cryptographic proof)
+      → Chrono (append-only audit log)
+    ```
+
+    ## Trust Scores
+
+    | Score Range | Verdict       | Meaning                          |
+    |-------------|---------------|----------------------------------|
+    | 0.80 – 1.00 | `HUMAN`       | High confidence human-authored   |
+    | 0.40 – 0.79 | `UNCERTAIN`   | Insufficient signal              |
+    | 0.00 – 0.39 | `AI_GENERATED`| High confidence AI-generated     |
+
+    ## Authentication
+
+    All requests to `/v1/*` require an API key passed as a Bearer token:
+
+    ```
+    Authorization: Bearer <api-key>
+    ```
+
+    API keys are provisioned via the `KAIRON_API_KEYS` environment variable on the gateway.
+
+servers:
+  - url: https://kairon.example.com
+    description: Production (Hetzner)
+  - url: http://localhost:8080
+    description: Local development
+
+security:
+  - BearerAuth: []
+
+paths:
+
+  /health:
+    get:
+      operationId: health
+      summary: Gateway liveness check
+      description: Returns `{"status":"ok"}` when the gateway process is running. Does not probe upstream services.
+      security: []
+      tags: [health]
+      responses:
+        "200":
+          description: Gateway is running
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+              example:
+                status: ok
+                service: kairon-gateway
+                version: "0.1.0"
+                pipeline:
+                  aip_url: "http://aip:8081"
+                  ccvl_url: "http://ccvl:8082"
+                  vcp_url: "http://vcp:8083"
+                  chrono_url: "http://chrono:8084"
+                  prism_url: "http://prism:8085"
+
+  /v1/health/full:
+    get:
+      operationId: healthFull
+      summary: Full pipeline health check
+      description: |
+        Concurrently probes the `/health` endpoint of all five upstream services
+        with a 5-second timeout each. Returns a per-service status and an
+        `overall` field that is `"healthy"` only when all five pass.
+      security: []
+      tags: [health]
+      responses:
+        "200":
+          description: Health status for all pipeline services
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FullHealthResponse"
+              examples:
+                healthy:
+                  summary: All services up
+                  value:
+                    gateway: ok
+                    prism: ok
+                    aip: ok
+                    ccvl: ok
+                    vcp: ok
+                    chrono: ok
+                    overall: healthy
+                degraded:
+                  summary: One service down
+                  value:
+                    gateway: ok
+                    prism: error
+                    aip: ok
+                    ccvl: ok
+                    vcp: ok
+                    chrono: ok
+                    overall: degraded
+
+  /v1/trust/evaluate:
+    post:
+      operationId: evaluate
+      summary: Evaluate content through the full trust pipeline
+      description: |
+        Accepts a multipart form upload containing raw content bytes, a declared
+        content type, and an AIP identity token. The gateway orchestrates the
+        full 5-service pipeline and returns a `TrustResponse`.
+
+        **Pipeline steps (in order):**
+        1. API key authentication
+        2. Rate limit check (100 req/min per key)
+        3. AIP token verification
+        4. SHA-256 content hash
+        5. Chrono trace begin
+        6. PRISM detection
+        7. Chrono append (PRISM result)
+        8. CCVL scoring
+        9. Chrono append (CCVL result)
+        10. VCP proof generation
+        11. Chrono append (VCP result)
+        12. Verdict computation
+        13. Chrono append (final verdict)
+
+        On any upstream failure, the gateway attempts to append a
+        `pipeline_error` event to Chrono before returning an error response.
+      tags: [trust]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [content, content_type, agent_token]
+              properties:
+                content:
+                  type: string
+                  format: binary
+                  description: Raw content bytes (text, image, or video). Maximum 100 MB.
+                content_type:
+                  type: string
+                  enum: [text, image, video, audio]
+                  description: Declared media type of the content.
+                agent_token:
+                  type: string
+                  description: Ed25519-signed JWT issued by AIP (`/v1/identity/issue`).
+      responses:
+        "200":
+          description: Trust evaluation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrustResponse"
+              example:
+                request_id: "550e8400-e29b-41d4-a716-446655440000"
+                trace_id: "550e8400-e29b-41d4-a716-446655440000"
+                agent_id: "my-agent"
+                content_hash: "a3f1b2c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2"
+                prism_score: 0.12
+                ccvl_score: 0.88
+                proof_hash: "b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5"
+                verdict: "HUMAN"
+                insufficient_data: false
+                model_backend: "torch"
+                evaluated_at: "2025-06-01T12:00:00Z"
+        "400":
+          description: Bad request (missing field, invalid content_type, etc.)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "401":
+          description: Missing or malformed Authorization header
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "403":
+          description: Invalid API key or agent token rejected by AIP
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "413":
+          description: Request body exceeds 100 MB limit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "429":
+          description: Rate limit exceeded (100 requests/minute per API key)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "502":
+          description: Upstream service error (AIP, PRISM, CCVL, VCP, or Chrono returned a non-2xx response)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "504":
+          description: Upstream service timed out (30-second per-service timeout exceeded)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+
+  /v1/audit/{trace_id}:
+    get:
+      operationId: auditGet
+      summary: Retrieve all entries for a trace
+      description: |
+        Proxies to Chrono `GET /v1/trace/{trace_id}` and returns the full
+        ordered list of audit entries for the given trace.
+      tags: [audit]
+      parameters:
+        - $ref: "#/components/parameters/TraceId"
+      responses:
+        "200":
+          description: Trace entries
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TraceResponse"
+        "404":
+          description: Trace not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /v1/audit/{trace_id}/verify:
+    get:
+      operationId: auditVerify
+      summary: Verify the integrity of a trace chain
+      description: |
+        Proxies to Chrono `GET /v1/trace/{trace_id}/verify`. Re-computes the
+        SHA3-256 hash chain from entry 0 and returns `valid: true` if every
+        entry hash matches the recomputed value. Returns `broken_at_sequence`
+        if a hash mismatch is detected.
+      tags: [audit]
+      parameters:
+        - $ref: "#/components/parameters/TraceId"
+      responses:
+        "200":
+          description: Chain integrity result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyResponse"
+              examples:
+                valid:
+                  value:
+                    valid: true
+                    entries: 5
+                broken:
+                  value:
+                    valid: false
+                    entries: 5
+                    broken_at_sequence: 2
+        "404":
+          description: Trace not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /v1/audit/{trace_id}/export:
+    get:
+      operationId: auditExport
+      summary: Export a signed trace document
+      description: |
+        Proxies to Chrono `GET /v1/trace/{trace_id}/export`. Returns the full
+        trace entries as a signed document. The `signature` field is a
+        base64-encoded Ed25519 signature over the canonical JSON payload,
+        verifiable against the public key at `GET /v1/pubkey` on Chrono (port 8084).
+      tags: [audit]
+      parameters:
+        - $ref: "#/components/parameters/TraceId"
+      responses:
+        "200":
+          description: Signed export document
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExportResponse"
+        "404":
+          description: Trace not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+components:
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: API key provisioned via `KAIRON_API_KEYS` on the gateway
+
+  parameters:
+    TraceId:
+      name: trace_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: UUID trace identifier returned in `TrustResponse.trace_id`
+
+  responses:
+    Unauthorized:
+      description: Missing or malformed Authorization header
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorBody"
+    Forbidden:
+      description: Invalid API key
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorBody"
+
+  schemas:
+
+    TrustResponse:
+      type: object
+      required:
+        - request_id
+        - trace_id
+        - agent_id
+        - content_hash
+        - prism_score
+        - ccvl_score
+        - proof_hash
+        - verdict
+        - insufficient_data
+        - model_backend
+        - evaluated_at
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          description: Unique identifier for this evaluation request
+        trace_id:
+          type: string
+          format: uuid
+          description: Chrono trace ID; use with `/v1/audit/{trace_id}` endpoints
+        agent_id:
+          type: string
+          description: Agent identifier extracted from the AIP token
+        content_hash:
+          type: string
+          description: Hex-encoded SHA-256 of the submitted content bytes
+        prism_score:
+          type: number
+          format: double
+          minimum: 0.0
+          maximum: 1.0
+          description: PRISM AI-origin likelihood (0 = human, 1 = AI)
+        ccvl_score:
+          type: number
+          format: double
+          minimum: 0.0
+          maximum: 1.0
+          description: CCVL weighted trust score (0 = AI, 1 = human)
+        proof_hash:
+          type: string
+          description: Hex-encoded SHA-256 VCP proof hash
+        verdict:
+          type: string
+          enum: [HUMAN, UNCERTAIN, AI_GENERATED]
+          description: Final verdict derived from `ccvl_score`
+        insufficient_data:
+          type: boolean
+          description: True if PRISM signalled that the content was too short for a reliable score
+        model_backend:
+          type: string
+          description: PRISM inference backend used (`torch`, `onnx`, `synthetic`, etc.)
+        evaluated_at:
+          type: string
+          format: date-time
+          description: ISO 8601 UTC timestamp of the evaluation
+
+    TraceEntry:
+      type: object
+      required: [sequence, event, data, entry_hash, appended_at]
+      properties:
+        sequence:
+          type: integer
+          format: int64
+          description: Zero-indexed position in the trace
+        event:
+          type: string
+          description: Event name (e.g. `trace_begin`, `prism_result`, `final_verdict`)
+        data:
+          type: object
+          description: Event payload (structure varies by event type)
+        entry_hash:
+          type: string
+          description: Hex-encoded SHA3-256 hash of this entry chained with the previous
+        appended_at:
+          type: string
+          format: date-time
+
+    TraceResponse:
+      type: object
+      required: [trace_id, entries]
+      properties:
+        trace_id:
+          type: string
+          format: uuid
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/TraceEntry"
+
+    VerifyResponse:
+      type: object
+      required: [valid, entries]
+      properties:
+        valid:
+          type: boolean
+          description: True if the entire hash chain is intact
+        entries:
+          type: integer
+          description: Total number of entries checked
+        broken_at_sequence:
+          type: integer
+          description: First sequence number where a hash mismatch was detected (omitted when valid)
+
+    ExportResponse:
+      type: object
+      required: [payload, signature, key_fingerprint]
+      properties:
+        payload:
+          type: object
+          description: Canonical export payload (trace_id, exported_at, entries)
+        signature:
+          type: string
+          description: Base64-encoded Ed25519 signature over the JSON-serialised payload
+        key_fingerprint:
+          type: string
+          description: Hex-encoded SHA-256 of the Chrono signing public key
+
+    HealthResponse:
+      type: object
+      required: [status, service, version, pipeline]
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+          example: kairon-gateway
+        version:
+          type: string
+          example: "0.1.0"
+        pipeline:
+          type: object
+          properties:
+            aip_url:    { type: string }
+            ccvl_url:   { type: string }
+            vcp_url:    { type: string }
+            chrono_url: { type: string }
+            prism_url:  { type: string }
+
+    FullHealthResponse:
+      type: object
+      required: [gateway, prism, aip, ccvl, vcp, chrono, overall]
+      properties:
+        gateway: { type: string, enum: [ok, error] }
+        prism:   { type: string, enum: [ok, error] }
+        aip:     { type: string, enum: [ok, error] }
+        ccvl:    { type: string, enum: [ok, error] }
+        vcp:     { type: string, enum: [ok, error] }
+        chrono:  { type: string, enum: [ok, error] }
+        overall: { type: string, enum: [healthy, degraded] }
+
+    ErrorBody:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          description: Human-readable error description
+
+tags:
+  - name: health
+    description: Service and pipeline health checks
+  - name: trust
+    description: Trust evaluation pipeline
+  - name: audit
+    description: Audit trace access (proxied to Chrono)

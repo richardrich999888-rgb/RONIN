@@ -1,0 +1,27 @@
+[package]
+name = "helix"
+version = "1.0.0"
+edition = "2021"
+authors = ["VANIAN TECHNOLOGIES PRIVATE LIMITED"]
+description = "HELIX - Quantum-Classical Bridge Framework (Layer 3)"
+license = "Proprietary"
+repository = "https://github.com/vanian/kairon"
+
+[lib]
+name = "helix"
+path = "src/lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+
+[features]
+default = []
+# Enable Qiskit backend
+qiskit = []
+# Enable Cirq backend
+cirq = []
+# Enable IonQ hardware
+ionq = []
+# Enable IBM Quantum hardware
+ibmq = []

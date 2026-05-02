@@ -1,0 +1,11 @@
+[package]
+name = "prism-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure domain logic for PRISM — depends ONLY on prism-types"
+
+# RULE 7: ONLY prism-types dependency
+[dependencies]
+prism-types = { path = "../prism-types" }
+sha2 = "0.10"

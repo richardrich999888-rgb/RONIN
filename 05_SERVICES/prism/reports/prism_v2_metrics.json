@@ -1,0 +1,28 @@
+{
+  "model_version": "prism_v2",
+  "test_date": "2026-03-21",
+  "threshold": 1.0,
+  "metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "tp": 330,
+    "tn": 165,
+    "fp": 0,
+    "fn": 0,
+    "auc": 1.0
+  },
+  "score_separation": 0.996,
+  "mean_ai_score": 1.0,
+  "mean_human_score": 0.004,
+  "ece": 0.0,
+  "onnx_inference_ms": 0.004,
+  "success_criteria_met": true,
+  "feature_dim": 164,
+  "tfidf_svd_components": 150,
+  "engineered_features": 14,
+  "class_weight": "balanced"
+}

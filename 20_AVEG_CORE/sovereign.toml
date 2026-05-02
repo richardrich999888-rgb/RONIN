@@ -1,0 +1,35 @@
+# SYNTRIASS SOVEREIGN MANIFEST
+# CLASSIFICATION: PROPRIETARY / DEEP-TECH
+# DO NOT EDIT WITHOUT AUTHORIZATION
+
+[system]
+name = "AVEG"
+full_name = "Adaptive Vector Execution Grid"
+version = "1.0.0-alpha"
+architecture = "impulse_reactor_v1"
+
+[origin]
+organization = "VANIAN TECHNOLOGIES PRIVATE LIMITED"
+cin = "U62011AP2025PTC120239"
+location = "Hyderabad, India"
+
+[inventor]
+name = "Katta Naga Sri Ganesh"
+role = "Chief Architect & Founder"
+email = "enterprise@syntriass.com"
+
+[security]
+sovereignty_level = "Level-4 (Unforkable)"
+crypto_signature = "SHA256:SYNTRIASS-BLDR-GENESIS-KEY-0X9F"
+license_model = "SOVEREIGN_CORE"
+
+[performance_targets]
+arena_allocation_ns = 1
+memory_copy_ns = 1000
+reactor_latency_us = 2
+target_throughput_mops = 1.0
+
+[compliance]
+stqc_certified = false
+export_control = "ITAR_EXEMPT"
+data_sovereignty = "INDIAN_JURISDICTION"

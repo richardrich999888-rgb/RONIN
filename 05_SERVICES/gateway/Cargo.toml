@@ -1,0 +1,49 @@
+[package]
+name        = "kairon-gateway"
+version     = "0.2.0"
+edition     = "2021"
+description = "KAIRON Trust Pipeline — public API gateway and pipeline orchestrator"
+
+[[bin]]
+name = "kairon-gateway"
+path = "src/main.rs"
+
+[dependencies]
+axum          = { version = "0.7", features = ["multipart"] }
+tokio         = { version = "1",   features = ["full"] }
+serde         = { version = "1",   features = ["derive"] }
+serde_json    = "1"
+
+# HTTP client for internal service calls (json + multipart for PRISM)
+reqwest       = { version = "0.12", features = ["json", "multipart"] }
+
+# Content hashing (SHA-256 of uploaded bytes)
+sha2          = "0.10"
+hex           = "0.4"
+
+# UUID v4 for request_id / trace_id
+uuid          = { version = "1", features = ["v4"] }
+
+# ISO 8601 timestamps
+chrono        = { version = "0.4", features = ["serde"] }
+
+# Base64url decode for JTI extraction from JWT payload
+base64        = "0.22"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand          = "0.8"
+hmac          = "0.12"
+url           = "2"
+
+# Structured logging
+tracing            = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Request body size limit layer (100 MB cap → HTTP 413)
+tower-http = { version = "0.5", features = ["limit"] }
+
+# Shared contract types (TrustResponse, Verdict, ComponentScores)
+kairon-contracts = { path = "../../contracts" }
+
+# Phase 16 — inline Explainability + Policy engines (zero HTTP overhead)
+kairon-eee    = { path = "../eee" }
+kairon-policy = { path = "../policy" }

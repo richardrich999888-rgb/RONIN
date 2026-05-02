@@ -1,0 +1,11 @@
+[package]
+name = "prism-scape"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "SCAPE: Streaming Content Attestation with Progressive Entropy — real-time deepfake detection for live streams."
+
+# RULE 7: ONLY prism-types + prism-core dependencies
+[dependencies]
+prism-types = { path = "../prism-types" }
+prism-core = { path = "../prism-core" }

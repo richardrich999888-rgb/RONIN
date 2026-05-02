@@ -1,0 +1,14 @@
+[package]
+name = "rcva-test"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rcva-types.workspace = true
+rcva-core.workspace = true
+rcva-liability.workspace = true
+rcva-exec.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

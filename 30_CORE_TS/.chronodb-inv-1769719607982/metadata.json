@@ -1,0 +1,9 @@
+{
+  "currentHead": "0d91acc0cf7a50839a7910982df1663636d819bf67bad03eda70fb4eeb91b670",
+  "branches": {
+    "main": "dd68ba389da9176b7252843857963f761c2fb96d20e421ec0bba848a3d387035",
+    "branch-A": "7a58b1c3a6e501ce7f68cd128f1f592850cc9263627bb2d191e79b53eb250657",
+    "branch-B": "0d91acc0cf7a50839a7910982df1663636d819bf67bad03eda70fb4eeb91b670"
+  },
+  "checkpoints": []
+}
