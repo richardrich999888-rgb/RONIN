@@ -1,0 +1,58 @@
+  console.log
+    Debug: Bob clock: {"wallTime":1766173688012,"logical":49,"nodeId":"bob"}
+
+      at Object.<anonymous> (tests/adversarial/Chaos.test.ts:54:17)
+
+  console.log
+    Debug: Alice clock: {"wallTime":1766173688012,"logical":22,"nodeId":"alice"}
+
+      at Object.<anonymous> (tests/adversarial/Chaos.test.ts:55:17)
+
+  console.log
+    Debug: Changes for Bob: 0
+
+      at Object.<anonymous> (tests/adversarial/Chaos.test.ts:58:17)
+
+  console.log
+    Debug: Bob keys after heal: 50
+
+      at Object.<anonymous> (tests/adversarial/Chaos.test.ts:64:17)
+
+  console.log
+    Debug: Bob missing keys: 50
+
+      at Object.<anonymous> (tests/adversarial/Chaos.test.ts:66:21)
+
+  console.log
+    Debug: First key: key-0, Last key: key-9
+
+      at Object.<anonymous> (tests/adversarial/Chaos.test.ts:69:21)
+
+FAIL tests/adversarial/Chaos.test.ts
+  KAIRON Adversarial: Chaos Engineering
+    ✕ Atomicity of Sync: Node should recover from partial receive-operations failure (17 ms)
+    ✓ Resilience: Extreme future clock skew should not permanently block convergence
+    ✓ Convergence: Consistency under rapid network flapping (7 ms)
+
+  ● KAIRON Adversarial: Chaos Engineering › Atomicity of Sync: Node should recover from partial receive-operations failure
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 100
+    Received: 50
+
+      69 |             console.log(`Debug: First key: ${keys[0]}, Last key: ${keys[keys.length - 1]}`);
+      70 |         }
+    > 71 |         expect(finalKeys.size).toBe(100);
+         |                                ^
+      72 |         expect((bob.get('key-99') as any).value).toBe(99);
+      73 |     });
+      74 |
+
+      at Object.<anonymous> (tests/adversarial/Chaos.test.ts:71:32)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        1.313 s
+Ran all test suites matching /core\/tests\/adversarial\/Chaos.test.ts/i.

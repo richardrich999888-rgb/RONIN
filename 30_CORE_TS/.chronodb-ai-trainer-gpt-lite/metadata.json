@@ -1,0 +1,9 @@
+{
+  "currentHead": "26055ff98e0d172e987c304cecdc28e689e1ae0d1c4a7d913011772e4a290eb2",
+  "branches": {
+    "main": "8b961c65ed3a91c6438fed61310b27b28369e2e714758b84fdb424c9f89ff7ae",
+    "sgd": "bb8851622c99ec683542b257bdbdb7130f0c8d22f58202de9df1a1aff98bdd17",
+    "adam": "26055ff98e0d172e987c304cecdc28e689e1ae0d1c4a7d913011772e4a290eb2"
+  },
+  "checkpoints": []
+}
