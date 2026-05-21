@@ -157,6 +157,7 @@ impl KeyPair {
     }
 
     pub fn save_to_file(&self, path: &str) -> std::io::Result<()> {
+        // Local-dev key storage only; not a multi-tenant production key-management design.
         fs::write(path, B64.encode(self.seed))?;
 
         #[cfg(unix)]

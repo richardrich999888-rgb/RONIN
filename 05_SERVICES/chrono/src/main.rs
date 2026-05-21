@@ -36,6 +36,15 @@ pub struct AppState {
 unsafe impl Send for AppState {}
 unsafe impl Sync for AppState {}
 
+fn required_env(name: &str) -> Result<String, String> {
+    let value = std::env::var(name).map_err(|_| format!("{name} must be set"))?;
+    if value.trim().is_empty() {
+        Err(format!("{name} must not be empty"))
+    } else {
+        Ok(value)
+    }
+}
+
 #[tokio::main]
 async fn main() {
     // ── Tracing ───────────────────────────────────────────────────────────────
@@ -57,8 +66,13 @@ async fn main() {
         std::env::var("CHRONO_LOG_DIR").unwrap_or_else(|_| "/data/chrono".to_owned()),
     );
 
-    let key_path =
-        std::env::var("CHRONO_KEY_PATH").unwrap_or_else(|_| "/data/chrono-signing.key".to_owned());
+    let key_path = match required_env("CHRONO_KEY_PATH") {
+        Ok(value) => value,
+        Err(e) => {
+            tracing::error!(error = %e, "fatal configuration error");
+            std::process::exit(1);
+        }
+    };
 
     // ── Ensure log directory exists ───────────────────────────────────────────
     if let Err(e) = std::fs::create_dir_all(&log_dir) {
@@ -110,4 +124,18 @@ async fn main() {
         .unwrap_or_else(|e| panic!("Failed to bind {addr}: {e}"));
 
     axum::serve(listener, app).await.expect("server error");
+}
+
+#[cfg(test)]
+mod config_tests {
+    use super::*;
+
+    #[test]
+    fn required_env_rejects_unset_chrono_key_path() {
+        std::env::remove_var("CHRONO_KEY_PATH");
+        assert_eq!(
+            required_env("CHRONO_KEY_PATH"),
+            Err("CHRONO_KEY_PATH must be set".to_owned())
+        );
+    }
 }

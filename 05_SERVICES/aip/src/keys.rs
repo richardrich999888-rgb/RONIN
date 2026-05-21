@@ -166,6 +166,7 @@ impl KeyPair {
     pub fn save_to_file(&self, path: &str) -> std::io::Result<()> {
         // Persist only the 32-byte seed, base64-encoded.
         // We intentionally do NOT write the PEM (it is re-derived on every load).
+        // Local-dev key storage only; not a multi-tenant production key-management design.
         fs::write(path, B64.encode(self.seed))?;
 
         #[cfg(unix)]

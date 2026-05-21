@@ -1,8 +1,11 @@
 //! Axum route handlers for all AIP endpoints.
 
 use axum::{
+    body::Body,
     extract::{Path, State},
-    http::StatusCode,
+    http::{header::AUTHORIZATION, HeaderMap, Request, StatusCode},
+    middleware::Next,
+    response::{IntoResponse, Response},
     Json,
 };
 use std::sync::Arc;
@@ -31,6 +34,32 @@ fn internal_error(msg: impl Into<String>) -> ApiError {
         StatusCode::INTERNAL_SERVER_ERROR,
         Json(ErrorBody { error: msg.into() }),
     )
+}
+
+pub async fn require_service_token(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    request: Request<Body>,
+    next: Next,
+) -> Response {
+    let authorized = headers
+        .get(AUTHORIZATION)
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| value.strip_prefix("Bearer "))
+        .map(|token| token == state.service_token)
+        .unwrap_or(false);
+
+    if authorized {
+        next.run(request).await
+    } else {
+        (
+            StatusCode::UNAUTHORIZED,
+            Json(ErrorBody {
+                error: "missing or invalid bearer token".to_owned(),
+            }),
+        )
+            .into_response()
+    }
 }
 
 // ── GET /health ───────────────────────────────────────────────────────────────
