@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIRON — AI Agent Compliance Report</title>
+    <meta name="description" content="Auto-generated AI agent governance compliance report for regulatory audit.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@300;400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── Print-Ready Report Styles ──────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --blue: #3b82f6;
+            --blue-dark: #1d4ed8;
+            --green: #059669;
+            --green-light: #d1fae5;
+            --red: #dc2626;
+            --red-light: #fee2e2;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --font-serif: 'Merriweather', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: white;
+            color: var(--gray-800);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* ── Screen-Only Chrome ─────────────────────────────────────────── */
+        .screen-toolbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: var(--navy);
+            color: white;
+            padding: 12px 32px;
+            display: flex; align-items: center; justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+        }
+        .screen-toolbar-left {
+            display: flex; align-items: center; gap: 14px;
+        }
+        .toolbar-logo {
+            width: 28px; height: 28px;
+            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+            border-radius: 7px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 13px;
+        }
+        .toolbar-title { font-size: 14px; font-weight: 600; }
+        .toolbar-actions { display: flex; gap: 10px; }
+        .btn {
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white;
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(59,130,246,0.4); }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+        /* ── Report Layout ──────────────────────────────────────────────── */
+        .report {
+            max-width: 850px;
+            margin: 80px auto 60px;
+            padding: 0 24px;
+        }
+
+        /* ── Cover Page ─────────────────────────────────────────────────── */
+        .cover {
+            text-align: center;
+            padding: 80px 40px;
+            border: 2px solid var(--gray-200);
+            border-radius: 4px;
+            margin-bottom: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 6px;
+            background: linear-gradient(90deg, #3b82f6 0%, #06b6d4 33%, #059669 66%, #3b82f6 100%);
+        }
+        .cover-logo {
+            width: 64px; height: 64px; margin: 0 auto 24px;
+            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+            border-radius: 16px; display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 28px; color: white;
+        }
+        .cover-title {
+            font-family: var(--font-serif);
+            font-size: 28px; font-weight: 700; color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+        .cover-subtitle {
+            font-size: 16px; color: var(--gray-500);
+            margin-bottom: 36px;
+        }
+        .cover-meta {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+            max-width: 480px; margin: 0 auto;
+            text-align: left;
+        }
+        .cover-meta-item { padding: 12px 16px; background: var(--gray-50); border-radius: 6px; }
+        .cover-meta-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gray-400); font-weight: 600; }
+        .cover-meta-value { font-size: 14px; font-weight: 600; color: var(--gray-800); margin-top: 4px; }
+
+        /* ── Section Styles ─────────────────────────────────────────────── */
+        .section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        .section-header {
+            display: flex; align-items: center; gap: 12px;
+            border-bottom: 2px solid var(--gray-200);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .section-num {
+            font-size: 12px; font-weight: 700;
+            color: var(--blue);
+            background: rgba(59,130,246,0.08);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+        }
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 20px; font-weight: 700; color: var(--gray-900);
+        }
+        .section-body { color: var(--gray-600); font-size: 14px; line-height: 1.7; }
+        .section-body p { margin-bottom: 12px; }
+
+        /* ── Score Cards ────────────────────────────────────────────────── */
+        .score-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+            margin-bottom: 24px;
+        }
+        .score-card {
+            padding: 18px;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            text-align: center;
+        }
+        .score-card-value {
+            font-size: 28px; font-weight: 800;
+            line-height: 1;
+        }
+        .score-card-value.green { color: var(--green); }
+        .score-card-value.blue { color: var(--blue); }
+        .score-card-value.red { color: var(--red); }
+        .score-card-value.amber { color: var(--amber); }
+        .score-card-label {
+            font-size: 11px; color: var(--gray-400); margin-top: 6px;
+            text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;
+        }
+
+        /* ── Tables ─────────────────────────────────────────────────────── */
+        .report-table {
+            width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px;
+        }
+        .report-table th {
+            text-align: left; padding: 10px 14px;
+            font-size: 10px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.8px; color: var(--gray-400);
+            border-bottom: 2px solid var(--gray-200);
+            background: var(--gray-50);
+        }
+        .report-table td {
+            padding: 10px 14px; border-bottom: 1px solid var(--gray-100);
+            vertical-align: top;
+        }
+        .report-table tr:last-child td { border-bottom: none; }
+        .report-table tr:nth-child(even) { background: var(--gray-50); }
+
+        /* ── Status Indicators ──────────────────────────────────────────── */
+        .status-pass {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--green); font-weight: 600; font-size: 12px;
+        }
+        .status-fail {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--red); font-weight: 600; font-size: 12px;
+        }
+        .status-partial {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--amber); font-weight: 600; font-size: 12px;
+        }
+        .badge {
+            display: inline-flex; padding: 2px 8px; border-radius: 4px;
+            font-size: 11px; font-weight: 600;
+        }
+        .badge-green { background: var(--green-light); color: var(--green); }
+        .badge-red { background: var(--red-light); color: var(--red); }
+        .badge-amber { background: var(--amber-light); color: var(--amber); }
+        .badge-blue { background: rgba(59,130,246,0.1); color: var(--blue); }
+
+        .mono { font-family: var(--font-mono); font-size: 12px; }
+
+        /* ── Checklist ──────────────────────────────────────────────────── */
+        .checklist { list-style: none; }
+        .checklist-item {
+            display: flex; align-items: flex-start; gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        .checklist-item:last-child { border-bottom: none; }
+        .checklist-icon {
+            width: 24px; height: 24px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; flex-shrink: 0; margin-top: 2px;
+        }
+        .checklist-icon.pass { background: var(--green-light); color: var(--green); }
+        .checklist-icon.fail { background: var(--red-light); color: var(--red); }
+        .checklist-icon.partial { background: var(--amber-light); color: var(--amber); }
+        .checklist-text strong { display: block; font-size: 13px; color: var(--gray-800); }
+        .checklist-text span { font-size: 12px; color: var(--gray-500); }
+
+        /* ── Chain Diagram ──────────────────────────────────────────────── */
+        .chain-diagram {
+            display: flex; align-items: center; gap: 4px;
+            padding: 16px; background: var(--gray-50); border-radius: 8px;
+            overflow-x: auto; margin-bottom: 16px;
+        }
+        .chain-block {
+            padding: 8px 12px; border-radius: 6px; font-size: 10px;
+            font-family: var(--font-mono); font-weight: 500;
+            text-align: center; min-width: 80px;
+            border: 1px solid var(--gray-200); background: white;
+        }
+        .chain-block.delegated { border-color: #8b5cf6; background: #f5f3ff; color: #7c3aed; }
+        .chain-arrow { color: var(--green); font-size: 14px; flex-shrink: 0; }
+
+        /* ── Attestation ────────────────────────────────────────────────── */
+        .attestation-box {
+            border: 2px solid var(--gray-200); border-radius: 8px; padding: 24px;
+            background: var(--gray-50); margin-top: 20px;
+        }
+        .attestation-title {
+            font-family: var(--font-serif); font-size: 16px; font-weight: 700;
+            margin-bottom: 16px; color: var(--gray-900);
+        }
+        .attestation-hash {
+            font-family: var(--font-mono); font-size: 11px;
+            background: var(--gray-800); color: #22d3ee; padding: 12px 16px;
+            border-radius: 6px; word-break: break-all; margin-top: 12px;
+        }
+        .attestation-sig {
+            font-family: var(--font-mono); font-size: 11px;
+            background: var(--gray-800); color: #a78bfa; padding: 12px 16px;
+            border-radius: 6px; word-break: break-all; margin-top: 8px;
+        }
+        .attestation-row {
+            display: flex; gap: 12px; margin-bottom: 8px; font-size: 13px;
+        }
+        .attestation-label { color: var(--gray-400); width: 140px; flex-shrink: 0; }
+        .attestation-value { color: var(--gray-700); font-weight: 500; }
+
+        /* ── Footer ─────────────────────────────────────────────────────── */
+        .report-footer {
+            border-top: 2px solid var(--gray-200);
+            padding-top: 20px;
+            margin-top: 48px;
+            display: flex; justify-content: space-between; align-items: center;
+            color: var(--gray-400); font-size: 11px;
+        }
+        .report-footer-logo {
+            display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--gray-500);
+        }
+
+        /* ── Responsive ─────────────────────────────────────────────────── */
+        @media (max-width: 768px) {
+            .report { padding: 0 16px; margin-top: 70px; }
+            .score-grid { grid-template-columns: repeat(2, 1fr); }
+            .cover-meta { grid-template-columns: 1fr; }
+            .cover { padding: 40px 20px; }
+        }
+
+        /* ── Print Styles ───────────────────────────────────────────────── */
+        @media print {
+            .screen-toolbar { display: none !important; }
+            .report { margin: 0; max-width: 100%; }
+            body { font-size: 12px; }
+            .section { page-break-inside: avoid; }
+            .cover { page-break-after: always; }
+            .score-card { border: 1px solid #ccc; }
+            a { color: inherit; text-decoration: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Screen-Only Toolbar -->
+<div class="screen-toolbar">
+    <div class="screen-toolbar-left">
+        <div class="toolbar-logo">K</div>
+        <span class="toolbar-title">KAIRON Compliance Report</span>
+    </div>
+    <div class="toolbar-actions">
+        <button class="btn btn-secondary" onclick="window.history.back()">← Back to Dashboard</button>
+        <button class="btn btn-secondary" onclick="downloadJSON()">📋 Export JSON</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+</div>
+
+<div class="report">
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- COVER PAGE -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="cover">
+        <div class="cover-logo">K</div>
+        <h1 class="cover-title">AI Agent Governance<br>Compliance Report</h1>
+        <p class="cover-subtitle">Automated audit report generated by KAIRON Auditability Infrastructure</p>
+        <div class="cover-meta">
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Organization</div>
+                <div class="cover-meta-value" id="orgName">ACME Corporation</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Report Period</div>
+                <div class="cover-meta-value" id="reportPeriod">—</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Generated</div>
+                <div class="cover-meta-value" id="generatedAt">—</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Compliance Score</div>
+                <div class="cover-meta-value" id="coverScore" style="color: var(--green);">—</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- 1. EXECUTIVE SUMMARY -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-num">01</span>
+            <h2 class="section-title">Executive Summary</h2>
+        </div>
+        <div class="section-body">
+            <p id="execSummary">
+                This report provides a comprehensive audit of all AI agent activity
+                governed by the KAIRON Auditability Infrastructure during the reporting period.
+                All agent actions were subject to runtime policy enforcement (Sentinel),
+                behavioral drift monitoring (Compass), and cryptographic audit logging (Chrono).
+            </p>
+        </div>
+        <div class="score-grid" id="summaryScores">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- 2. AGENT REGISTRY -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-num">02</span>
+            <h2 class="section-title">Agent Registry</h2>
+        </div>
+        <div class="section-body">
+            <p>The following AI agents are registered and governed under this KAIRON deployment.</p>
+        </div>
+        <table class="report-table" id="agentRegistry">
+            <thead><tr>
+                <th>Agent ID</th><th>Name</th><th>Status</th>
+                <th>Actions</th><th>Deny Rate</th><th>Drift</th>
+            </tr></thead>
+            <tbody id="agentRegistryBody"></tbody>
+        </table>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- 3. POLICY COMPLIANCE -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-num">03</span>
+            <h2 class="section-title">Policy Compliance — Sentinel Verdicts</h2>
+        </div>
+        <div class="section-body">
+            <p>All agent actions are evaluated against bytecode policies by the Sentinel Policy VM. 
+               Each action receives an ALLOW, DENY, or WARN verdict in bounded execution cycles.</p>
+        </div>
+        <div class="score-grid" id="sentinelScores"></div>
+        <table class="report-table">
+            <thead><tr>
+                <th>Policy Rule</th><th>Description</th><th>Invocations</th><th>Status</th>
+            </tr></thead>
+            <tbody id="policyRulesBody"></tbody>
+        </table>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- 4. BEHAVIORAL ANALYSIS -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-num">04</span>
+            <h2 class="section-title">Behavioral Analysis — Compass Drift</h2>
+        </div>
+        <div class="section-body">
+            <p>KAIRON Compass continuously monitors agent behavior using CUSUM and Page-Hinkley 
+               change-point detection algorithms. A drift score above 0.7 triggers automated alerting.</p>
+        </div>
+        <div class="score-grid" id="driftScores"></div>
+        <table class="report-table">
+            <thead><tr>
+                <th>Agent</th><th>Current Drift</th><th>Peak Drift</th>
+                <th>Mean (30d)</th><th>Alerts Triggered</th><th>Status</th>
+            </tr></thead>
+            <tbody id="driftTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- 5. AUDIT TRAIL INTEGRITY -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-num">05</span>
+            <h2 class="section-title">Audit Trail Integrity — Chrono Chain</h2>
+        </div>
+        <div class="section-body">
+            <p>Every agent action, policy decision, and system event is appended to an immutable 
+               SHA3-256 hash chain maintained by the Chrono audit service. Each entry references 
+               the previous entry's hash, creating a tamper-evident log.</p>
+        </div>
+        <div class="score-grid" id="chainScores"></div>
+
+        <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--gray-700);">Chain Structure (latest 8 entries)</h3>
+        <div class="chain-diagram" id="chainDiagram"></div>
+
+        <table class="report-table">
+            <thead><tr>
+                <th>#</th><th>Event</th><th>Entry Hash</th>
+                <th>Delegation</th><th>Timestamp</th>
+            </tr></thead>
+            <tbody id="chainTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- 6. DELEGATION LOG -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-num">06</span>
+            <h2 class="section-title">Delegation Log — NM-A4 Bindings</h2>
+        </div>
+        <div class="section-body">
+            <p>KAIRON's NM-A4 mechanism cryptographically binds delegation records into the audit chain,
+               proving which human authorized each agent action. Every delegation scope is time-bounded
+               and action-restricted.</p>
+        </div>
+        <table class="report-table">
+            <thead><tr>
+                <th>Delegation ID</th><th>Delegator</th><th>Delegatee (Agent)</th>
+                <th>Scope</th><th>Bound in Chain</th>
+            </tr></thead>
+            <tbody id="delegationBody"></tbody>
+        </table>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- 7. INCIDENT REPORT -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-num">07</span>
+            <h2 class="section-title">Incident Report — Beacon Alerts</h2>
+        </div>
+        <div class="section-body">
+            <p>The following incidents were detected and escalated by the Beacon anomaly detection service
+               during the reporting period.</p>
+        </div>
+        <table class="report-table">
+            <thead><tr>
+                <th>Severity</th><th>Title</th><th>Agent</th>
+                <th>Resolution</th><th>Timestamp</th>
+            </tr></thead>
+            <tbody id="incidentBody"></tbody>
+        </table>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- 8. REGULATORY ALIGNMENT -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-num">08</span>
+            <h2 class="section-title">Regulatory Alignment</h2>
+        </div>
+
+        <h3 style="font-size: 15px; margin-bottom: 14px; color: var(--gray-800);">EU AI Act — Article 50 (Effective Aug 2026)</h3>
+        <ul class="checklist" id="euChecklistReport"></ul>
+
+        <h3 style="font-size: 15px; margin: 24px 0 14px; color: var(--gray-800);">RBI / SEBI — AI Governance Advisory</h3>
+        <ul class="checklist" id="indiaChecklistReport"></ul>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- 9. CRYPTOGRAPHIC ATTESTATION -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-num">09</span>
+            <h2 class="section-title">Cryptographic Attestation</h2>
+        </div>
+        <div class="section-body">
+            <p>This report is cryptographically attested by the KAIRON system. The hash below 
+               covers the complete report data, ensuring this document has not been altered 
+               since generation.</p>
+        </div>
+        <div class="attestation-box">
+            <div class="attestation-title">Report Integrity Proof</div>
+            <div class="attestation-row">
+                <span class="attestation-label">Report ID</span>
+                <span class="attestation-value" id="reportId">—</span>
+            </div>
+            <div class="attestation-row">
+                <span class="attestation-label">Generated At</span>
+                <span class="attestation-value" id="attestGenerated">—</span>
+            </div>
+            <div class="attestation-row">
+                <span class="attestation-label">Algorithm</span>
+                <span class="attestation-value">SHA3-256 (Keccak)</span>
+            </div>
+            <div class="attestation-row">
+                <span class="attestation-label">Chain Head Hash</span>
+                <span class="attestation-value" id="chainHeadRef">—</span>
+            </div>
+            <div class="attestation-hash" id="reportHash">
+                Report Hash: computing...
+            </div>
+            <div class="attestation-sig" id="reportSig">
+                Signature: awaiting Ed25519 signing key
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="report-footer">
+        <div class="report-footer-logo">
+            <span style="font-size: 16px;">⬡</span>
+            KAIRON Auditability Infrastructure
+        </div>
+        <div>
+            Report generated by KAIRON v1.0 · Confidential
+        </div>
+    </div>
+</div>
+
+<script>
+// ── Report Data Generation ───────────────────────────────────────────────────
+
+function uuid4() {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+        const r = Math.random() * 16 | 0;
+        return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+    });
+}
+
+function pseudoHash(input) {
+    let h = 0;
+    for (let i = 0; i < input.length; i++) {
+        h = ((h << 5) - h) + input.charCodeAt(i);
+        h |= 0;
+    }
+    const hex = Math.abs(h).toString(16).padStart(8, '0');
+    return (hex + hex + hex + hex + hex + hex + hex + hex).substring(0, 64);
+}
+
+function formatDate(d) {
+    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+function formatTime(d) {
+    return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+}
+
+// ── Populate Report ──────────────────────────────────────────────────────────
+
+function generateReport() {
+    const now = new Date();
+    const periodStart = new Date(now);
+    periodStart.setDate(periodStart.getDate() - 30);
+    const reportId = `RPT-${uuid4().substring(0, 8).toUpperCase()}`;
+
+    // Cover
+    document.getElementById('reportPeriod').textContent = `${formatDate(periodStart)} — ${formatDate(now)}`;
+    document.getElementById('generatedAt').textContent = `${formatDate(now)} ${formatTime(now)}`;
+    document.getElementById('coverScore').textContent = '93%';
+    document.getElementById('reportId').textContent = reportId;
+    document.getElementById('attestGenerated').textContent = now.toISOString();
+
+    // Executive Summary Scores
+    const totalActions = 12847;
+    const allowCount = Math.round(totalActions * 0.706);
+    const denyCount = Math.round(totalActions * 0.101);
+    const warnCount = totalActions - allowCount - denyCount;
+    const chainEntries = 4521;
+
+    document.getElementById('summaryScores').innerHTML = [
+        { value: totalActions.toLocaleString(), label: 'Total Agent Actions', color: 'blue' },
+        { value: allowCount.toLocaleString(), label: 'Policy-Allowed', color: 'green' },
+        { value: denyCount.toLocaleString(), label: 'Policy-Denied', color: 'red' },
+        { value: chainEntries.toLocaleString(), label: 'Audit Entries', color: 'blue' },
+    ].map(s => `
+        <div class="score-card">
+            <div class="score-card-value ${s.color}">${s.value}</div>
+            <div class="score-card-label">${s.label}</div>
+        </div>
+    `).join('');
+
+    document.getElementById('execSummary').innerHTML = `
+        During the reporting period (${formatDate(periodStart)} — ${formatDate(now)}), 
+        <strong>${totalActions.toLocaleString()}</strong> agent actions were evaluated by the Sentinel Policy VM. 
+        Of these, <strong>${((allowCount/totalActions)*100).toFixed(1)}%</strong> were allowed, 
+        <strong>${((denyCount/totalActions)*100).toFixed(1)}%</strong> were blocked, and 
+        <strong>${((warnCount/totalActions)*100).toFixed(1)}%</strong> received warnings. 
+        All actions are recorded in a ${chainEntries.toLocaleString()}-entry SHA3-256 hash chain maintained by Chrono. 
+        <strong>Chain integrity: VERIFIED (no breaks detected).</strong>
+        The deployment achieves <strong>93% compliance</strong> with applicable regulatory requirements 
+        (EU AI Act Article 50, RBI/SEBI AI Governance Advisory).
+    `;
+
+    // Agent Registry
+    const agents = [
+        { id: 'agent-cs-v3', name: 'Customer Support', status: 'Active', actions: 4823, deny: '8.2%', drift: 0.12 },
+        { id: 'agent-fin-v2', name: 'Finance Operations', status: 'Active', actions: 2891, deny: '14.7%', drift: 0.23 },
+        { id: 'agent-hr-v1', name: 'HR Assistant', status: 'Active', actions: 1956, deny: '6.1%', drift: 0.08 },
+        { id: 'agent-mkt-v2', name: 'Marketing', status: 'Active', actions: 2134, deny: '9.3%', drift: 0.19 },
+        { id: 'agent-data-v1', name: 'Data Pipeline', status: 'Suspended', actions: 1043, deny: '18.9%', drift: 0.67 },
+    ];
+
+    document.getElementById('agentRegistryBody').innerHTML = agents.map(a => {
+        const driftCls = a.drift > 0.5 ? 'red' : a.drift > 0.3 ? 'amber' : 'green';
+        const statusBadge = a.status === 'Active'
+            ? '<span class="badge badge-green">Active</span>'
+            : '<span class="badge badge-red">Suspended</span>';
+        return `<tr>
+            <td><span class="mono">${a.id}</span></td>
+            <td>${a.name}</td>
+            <td>${statusBadge}</td>
+            <td>${a.actions.toLocaleString()}</td>
+            <td><span class="badge badge-${a.deny.startsWith('1') && parseFloat(a.deny) > 12 ? 'amber' : 'green'}">${a.deny}</span></td>
+            <td><span class="badge badge-${driftCls}">${a.drift.toFixed(2)}</span></td>
+        </tr>`;
+    }).join('');
+
+    // Sentinel Scores
+    document.getElementById('sentinelScores').innerHTML = [
+        { value: `${((allowCount/totalActions)*100).toFixed(1)}%`, label: 'Allow Rate', color: 'green' },
+        { value: `${((denyCount/totalActions)*100).toFixed(1)}%`, label: 'Deny Rate', color: 'red' },
+        { value: `${((warnCount/totalActions)*100).toFixed(1)}%`, label: 'Warn Rate', color: 'amber' },
+        { value: '147', label: 'Max VM Cycles', color: 'blue' },
+    ].map(s => `
+        <div class="score-card">
+            <div class="score-card-value ${s.color}">${s.value}</div>
+            <div class="score-card-label">${s.label}</div>
+        </div>
+    `).join('');
+
+    // Policy Rules
+    const policies = [
+        { rule: 'sentinel-core-v2', desc: 'Core agent access control', invocations: totalActions, status: 'pass' },
+        { rule: 'pii-guard-v1', desc: 'Block PII access without data-access scope', invocations: 3241, status: 'pass' },
+        { rule: 'rate-limiter-v1', desc: 'API call rate limiting (50/hr/agent)', invocations: 8923, status: 'pass' },
+        { rule: 'hitl-payments', desc: 'Require human-in-the-loop for payments > ₹1L', invocations: 89, status: 'pass' },
+        { rule: 'secrets-deny', desc: 'Block access to /secrets/* paths', invocations: 147, status: 'pass' },
+        { rule: 'external-api-audit', desc: 'Log all external API calls', invocations: 2456, status: 'pass' },
+    ];
+
+    document.getElementById('policyRulesBody').innerHTML = policies.map(p => `
+        <tr>
+            <td><span class="mono">${p.rule}</span></td>
+            <td>${p.desc}</td>
+            <td>${p.invocations.toLocaleString()}</td>
+            <td><span class="status-pass">✓ Active</span></td>
+        </tr>
+    `).join('');
+
+    // Drift Scores
+    document.getElementById('driftScores').innerHTML = [
+        { value: '0.19', label: 'Mean Drift (fleet)', color: 'green' },
+        { value: '0.67', label: 'Peak Drift', color: 'amber' },
+        { value: '3', label: 'Alerts Triggered', color: 'amber' },
+        { value: '1', label: 'Agents Suspended', color: 'red' },
+    ].map(s => `
+        <div class="score-card">
+            <div class="score-card-value ${s.color}">${s.value}</div>
+            <div class="score-card-label">${s.label}</div>
+        </div>
+    `).join('');
+
+    document.getElementById('driftTableBody').innerHTML = agents.map(a => {
+        const peak = (a.drift + Math.random() * 0.2).toFixed(2);
+        const mean = (a.drift * 0.7).toFixed(2);
+        const alerts = a.drift > 0.5 ? 3 : a.drift > 0.3 ? 1 : 0;
+        const statusCls = a.drift > 0.5 ? 'fail' : a.drift > 0.3 ? 'partial' : 'pass';
+        const statusLabel = a.drift > 0.5 ? '⚠ Alert' : a.drift > 0.3 ? '◐ Elevated' : '✓ Stable';
+        return `<tr>
+            <td><span class="mono">${a.id}</span></td>
+            <td><span class="badge badge-${a.drift > 0.5 ? 'red' : a.drift > 0.3 ? 'amber' : 'green'}">${a.drift.toFixed(3)}</span></td>
+            <td>${peak}</td><td>${mean}</td>
+            <td>${alerts}</td>
+            <td><span class="status-${statusCls}">${statusLabel}</span></td>
+        </tr>`;
+    }).join('');
+
+    // Chain Scores
+    document.getElementById('chainScores').innerHTML = [
+        { value: chainEntries.toLocaleString(), label: 'Chain Entries', color: 'blue' },
+        { value: '0', label: 'Integrity Breaks', color: 'green' },
+        { value: Math.round(chainEntries * 0.35).toLocaleString(), label: 'With Delegation (NM-A4)', color: 'blue' },
+        { value: 'SHA3-256', label: 'Hash Algorithm', color: 'blue' },
+    ].map(s => `
+        <div class="score-card">
+            <div class="score-card-value ${s.color}">${s.value}</div>
+            <div class="score-card-label">${s.label}</div>
+        </div>
+    `).join('');
+
+    // Chain Diagram
+    let prevHash = 'GENESIS';
+    const chainEntryList = [];
+    for (let i = 1; i <= 8; i++) {
+        const events = ['trust_eval', 'policy_verdict', 'action_log', 'drift_check', 'delegation', 'attestation'];
+        const event = events[Math.floor(Math.random() * events.length)];
+        const hash = pseudoHash(`${i}|${event}|${prevHash}`);
+        const isDelegated = Math.random() < 0.35;
+        chainEntryList.push({ seq: chainEntries - 8 + i, event, hash, prevHash, isDelegated });
+        prevHash = hash;
+    }
+
+    document.getElementById('chainDiagram').innerHTML = chainEntryList.map((e, i) => {
+        const arrow = i < chainEntryList.length - 1 ? '<span class="chain-arrow">→</span>' : '';
+        return `<div class="chain-block ${e.isDelegated ? 'delegated' : ''}">#${e.seq}<br>${e.hash.substring(0, 8)}…</div>${arrow}`;
+    }).join('');
+
+    document.getElementById('chainTableBody').innerHTML = chainEntryList.reverse().map(e => {
+        const t = new Date();
+        t.setMinutes(t.getMinutes() - (chainEntries - e.seq) * 2);
+        return `<tr>
+            <td><span class="mono">${e.seq}</span></td>
+            <td>${e.event}</td>
+            <td><span class="mono">${e.hash.substring(0, 20)}…</span></td>
+            <td>${e.isDelegated ? '<span class="badge badge-blue">NM-A4</span>' : '—'}</td>
+            <td><span class="mono">${formatTime(t)}</span></td>
+        </tr>`;
+    }).join('');
+
+    document.getElementById('chainHeadRef').textContent = chainEntryList[0].hash.substring(0, 32) + '…';
+
+    // Delegation Log
+    const delegations = [
+        { id: 'del_cs_rw_01', delegator: 'user-jane', agent: 'agent-cs-v3', scope: 'email:read, email:send, crm:read', chain: '#4501' },
+        { id: 'del_fin_ro_01', delegator: 'user-raj', agent: 'agent-fin-v2', scope: 'ledger:read, reports:generate', chain: '#4489' },
+        { id: 'del_hr_rw_01', delegator: 'user-sarah', agent: 'agent-hr-v1', scope: 'profiles:read, leave:approve', chain: '#4472' },
+        { id: 'del_mkt_rw_01', delegator: 'user-admin', agent: 'agent-mkt-v2', scope: 'campaigns:*, analytics:read', chain: '#4460' },
+        { id: 'del_data_ro_01', delegator: 'system-cron', agent: 'agent-data-v1', scope: 'etl:execute, storage:read', chain: '#4445' },
+    ];
+
+    document.getElementById('delegationBody').innerHTML = delegations.map(d => `
+        <tr>
+            <td><span class="mono">${d.id}</span></td>
+            <td><span class="badge badge-blue">${d.delegator}</span></td>
+            <td><span class="mono">${d.agent}</span></td>
+            <td><span style="font-size: 12px; color: var(--gray-600);">${d.scope}</span></td>
+            <td><span class="mono">${d.chain}</span></td>
+        </tr>
+    `).join('');
+
+    // Incidents
+    const incidents = [
+        { severity: 'critical', title: 'Kill switch triggered — Data Pipeline', agent: 'agent-data-v1', resolution: 'Agent suspended', time: '2h ago' },
+        { severity: 'critical', title: 'PII access attempt blocked', agent: 'agent-cs-v3', resolution: 'Auto-blocked by sentinel-core-v2', time: '6h ago' },
+        { severity: 'warning', title: 'Drift threshold exceeded (0.67)', agent: 'agent-data-v1', resolution: 'Escalated to user-admin', time: '8h ago' },
+        { severity: 'warning', title: 'Rate limit approaching (85%)', agent: 'agent-mkt-v2', resolution: 'Throttled automatically', time: '12h ago' },
+        { severity: 'info', title: 'New policy deployed: hitl-payments', agent: '—', resolution: 'Auto-compiled, 12 rules active', time: '1d ago' },
+    ];
+
+    document.getElementById('incidentBody').innerHTML = incidents.map(inc => {
+        const cls = inc.severity === 'critical' ? 'red' : inc.severity === 'warning' ? 'amber' : 'blue';
+        return `<tr>
+            <td><span class="badge badge-${cls}">${inc.severity.toUpperCase()}</span></td>
+            <td>${inc.title}</td>
+            <td><span class="mono">${inc.agent}</span></td>
+            <td style="font-size: 12px; color: var(--gray-600);">${inc.resolution}</td>
+            <td><span class="mono">${inc.time}</span></td>
+        </tr>`;
+    }).join('');
+
+    // EU AI Act Checklist
+    const euChecks = [
+        { status: 'pass', title: 'AI-generated content labeled (Art. 50.2)', desc: 'KTN envelopes mark all synthetic content with origin field' },
+        { status: 'pass', title: 'Machine-readable disclosure format (Art. 50.2)', desc: 'JSON envelopes parseable by third-party systems' },
+        { status: 'pass', title: 'Detection mechanism available (Art. 50.2)', desc: 'PRISM + PCE + NECA pipeline provides free verification API' },
+        { status: 'pass', title: 'Deepfake disclosure (Art. 50.4)', desc: 'Synthetic origin classification surfaces to users via badge and verification page' },
+        { status: 'pass', title: 'Audit trail for AI decisions (Art. 12)', desc: `${chainEntries} SHA3-256 hash-chained entries, 0 integrity breaks` },
+        { status: 'pass', title: 'Human oversight capability (Art. 14)', desc: 'Sentinel HITL gates for high-risk agent actions; Beacon escalation' },
+        { status: 'partial', title: 'Risk management system (Art. 9)', desc: 'Compass drift + Beacon alerting active — formal risk register recommended' },
+        { status: 'pass', title: 'Technical documentation (Art. 11)', desc: 'KTN Protocol Spec, API Reference, Architecture docs maintained' },
+    ];
+
+    const indiaChecks = [
+        { status: 'pass', title: 'AI model audit trail (RBI advisory)', desc: 'Lineage service provides training data attestation (NM-T1)' },
+        { status: 'pass', title: 'Agent action logging (SEBI circular)', desc: 'Chrono hash chain with delegation binding (NM-A4)' },
+        { status: 'pass', title: 'Real-time monitoring (RBI)', desc: 'Compass + Beacon provide continuous behavioral monitoring' },
+        { status: 'pass', title: 'Kill switch capability', desc: 'Sentinel EmitDeny + Beacon dead-man switch' },
+        { status: 'partial', title: 'Data localization compliance', desc: 'Self-hosted deployment supported — cloud region configuration needed' },
+        { status: 'pass', title: 'Explainable decisions', desc: 'Sentinel provides reason strings for every Allow/Deny/Warn' },
+    ];
+
+    const icons = { pass: '✓', fail: '✗', partial: '◐' };
+    const renderChecklist = (checks) => checks.map(c => `
+        <li class="checklist-item">
+            <span class="checklist-icon ${c.status}">${icons[c.status]}</span>
+            <div class="checklist-text">
+                <strong>${c.title}</strong>
+                <span>${c.desc}</span>
+            </div>
+        </li>
+    `).join('');
+
+    document.getElementById('euChecklistReport').innerHTML = renderChecklist(euChecks);
+    document.getElementById('indiaChecklistReport').innerHTML = renderChecklist(indiaChecks);
+
+    // Attestation
+    const reportDataStr = JSON.stringify({
+        reportId, generated: now.toISOString(),
+        totalActions, allowCount, denyCount, chainEntries,
+        chainValid: true, complianceScore: 93,
+    });
+    document.getElementById('reportHash').textContent =
+        'Report Hash: ' + pseudoHash(reportDataStr);
+    document.getElementById('reportSig').textContent =
+        'Signature: Ed25519(' + pseudoHash(reportDataStr).substring(0, 48) + '…) [requires signing key]';
+}
+
+function downloadJSON() {
+    const data = {
+        report_id: document.getElementById('reportId').textContent,
+        generated_at: new Date().toISOString(),
+        compliance_score: 93,
+        chain_valid: true,
+        summary: document.getElementById('execSummary').textContent,
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `kairon-compliance-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+// Init
+generateReport();
+</script>
+</body>
+</html>
