@@ -1,212 +1,184 @@
-# KAIRON TRUST PIPELINE — Complete Component Registry
+# KAIRON AIP + Chrono
 
-**Total:** 1,238 files | 53 MB | 84,705 Rust + 9,754 Python + 983 TypeScript LOC
+This repository is being reduced to one honest open-source product:
 
----
+- `05_SERVICES/aip`: Ed25519 JWT identity service for issuing, verifying, delegating, and revoking agent identities.
+- `05_SERVICES/chrono`: append-only tamper-evident audit log service.
+- `09_TOOLS/verify_offline.py`: offline verifier for KTS-style signed JSON artifacts.
 
-## Architecture
+Verified local test counts:
 
-```
-  CONTENT IN                    AGENT ACTION IN
-      │                              │
-      ▼                              ▼
- ┌─────────┐                  ┌───────────┐
- │ 01_PRISM │ AI Detection     │ 02_AIP    │ Agent Identity
- └────┬─────┘                  └─────┬─────┘
-      │                              │
-      ▼                              ▼
- ┌─────────┐   ┌──────────┐   ┌───────────┐
- │ PCE     │──▶│ 05_CCVL  │◀──│ 14_SENTI- │ Policy Enforcement
- │(in 05)  │   │(in 05)   │   │    NEL    │
- └─────────┘   └────┬─────┘   └─────┬─────┘
-                     │               │
-                     ▼               ▼
-              ┌──────────┐   ┌───────────┐
-              │ VCP      │   │ COMPASS   │ Drift Detection
-              │(in 05)   │   │(in 05)    │
-              └────┬─────┘   └───────────┘
-                   │
-                   ▼
-              ┌──────────┐   ┌───────────┐
-              │ CHRONO   │   │ BEACON    │ Escalation
-              │(in 05)   │   │(in 05)    │
-              └────┬─────┘   └───────────┘
-                   │
-                   ▼
-              ┌──────────┐
-              │ KVS      │ Independent 3rd-Party Verification
-              │(in 05)   │
-              └──────────┘
-```
+- AIP: 28 tests pass. The original AIP suite had 22 tests; 6 hardening tests were added.
+- Chrono: 20 tests pass. The original Chrono suite had 19 tests; 1 hardening test was added.
 
----
-
-## Component Directory
-
-### 01_PRISM — AI Content Detection Engine (111 files, 1.2 MB)
-**What:** Multi-model ensemble for detecting AI-generated content.
-- CAPE (Contextual Authorship Pattern Engine)
-- EACD (Ensemble Adversarial Content Detector)
-- MPCV (Multi-Pass Confidence Validator)
-- NECA (Non-Equilibrium Content Analyzer — thermodynamic entropy)
-
-**Market:** Content Authenticity ($16B)
-
----
-
-### 02_AIP — Agent Identity Protocol (31 files, 384 KB)
-**What:** Cryptographic identity for AI agents. The "passport" for every autonomous entity.
-- `aip-core` — Identity creation, validation, lifecycle state machine
-- `aip-crypto` — Ed25519 + PQC (ML-DSA) signing
-- `aip-types` — Shared type definitions
-- `aip-cli` — Command-line identity management
-- `aip-test` / `aip-real-tests` — 197 test functions
-
-**Patent Mechanisms:**
-- **NM-A1:** Capability Attenuation (lattice MEET operation)
-- **NM-A2:** Delegation Chain (depth-limited, hash-chained)
-- **NM-A3:** Cascade Revocation (BFS walk, O(1) lookup)
-- **NM-A4:** Scoped Audit Binding (delegation context in hash chain)
-
-**Market:** Non-Human Identity ($21B)
-
----
-
-### 03_AI_QBFT — Byzantine Fault-Tolerant Consensus (60 files, 580 KB)
-**What:** Distributed consensus for multi-agent coordination. Ensures agents agree on shared state even when some agents are malicious or faulty.
-- QBFT (Quorum-Based Fault Tolerance) protocol
-- Deterministic leader election
-- Multi-node simulation framework
-
-**Market:** Defense Autonomy ($150B+)
-
----
-
-### 04_VCP — Verifiable Compute Protocol (183 files, 1.8 MB)
-**What:** Cryptographic proofs that a computation was performed correctly.
-- Proof generation (SHA-256 hash chains)
-- Chain verification
-- ZKML integration pathway
-
-**Market:** AI Governance ($11B)
-
----
-
-### 05_SERVICES — 21 Rust Microservices (255 files, 9.9 MB)
-**What:** The runtime trust pipeline. Every service is a standalone Axum HTTP server.
-
-| # | Service | Port | Role |
-|---|---------|------|------|
-| 1 | **gateway** | 8080 | Pipeline orchestrator — routes content through all services |
-| 2 | **prism** | 8081 | AI detection HTTP wrapper |
-| 3 | **aip** | 8082 | Identity HTTP wrapper |
-| 4 | **ccvl** | 8083 | Trust scoring (tri-state verdict + fusion) |
-| 5 | **vcp** | 8084 | Proof generation |
-| 6 | **chrono** | 8085 | Immutable audit log (SHA3-256 hash chain) |
-| 7 | **kvs** | 8088 | Independent 3rd-party verification |
-| 8 | **pce** | 8086 | Provenance & Content Evidence (C2PA, watermark, temporal) |
-| 9 | **sentinel** | 8090 | Policy VM (23 opcodes, fail-closed) |
-| 10 | **compass** | 8093 | Behavioral drift detection (CUSUM + Page-Hinkley + Cosine) |
-| 11 | **beacon** | 8096 | Escalation & deadman timeouts |
-| 12 | **pact** | 8091 | Multi-agent negotiation |
-| 13 | **ledger** | 8092 | Economic stake-slash-settle |
-| 14 | **arbiter** | 8094 | Policy reconciliation |
-| 15 | **rewind** | 8095 | Rollback (compensating transactions) |
-| 16 | **cradle** | 8097 | Agent lifecycle management |
-| 17 | **lineage** | 8098 | Model provenance chain |
-| 18 | **hive** | 8099 | Swarm monitoring (HyperLogLog) |
-| 19 | **eee** | — | Entropy estimation engine |
-| 20 | **neca** | — | Non-equilibrium content analysis |
-| 21 | **policy** | — | Policy definition library |
-
-**Market:** All 6 markets ($27B+)
-
----
-
-### 06_CONTRACTS — Shared Type Definitions (4 files, 40 KB)
-- `types.rs` — Rust type definitions shared across all services
-- `types.py` — Python type definitions for SDK
-- `kts_v1.schema.json` — KTS v1 JSON schema
-- `Cargo.toml` — Crate configuration
-
----
-
-### 07_KTS_VERIFY — Standalone Verification Library (3 files, 24 KB)
-**What:** Rust library that any third party can use to verify KTS v1 artifacts offline. Zero dependencies on KAIRON infrastructure.
-
----
-
-### 08_SDK — JavaScript/TypeScript SDK (3 files, 24 KB)
-**What:** Client SDK for integrating with the trust pipeline from Node.js or browser.
-
----
-
-### 09_TOOLS — Offline Verification (1 file, 8 KB)
-- `verify_offline.py` — Python script for offline artifact verification
-
----
-
-### 11_DOCS — Protocol Specifications (8 files, 68 KB)
-- `AIP_v2_IDF_complete.md` — Full AIP v2 specification (NM-A1 through NM-A4)
-- `openapi.yaml` — Gateway API specification
-- KTS protocol documentation
-
----
-
-### 12_PILOT_KIT — Enterprise Dashboard (15 files, 256 KB)
-**What:** The visual control plane. 4-tab dashboard with real-time simulation:
-- Trust Pipeline tab
-- Agent Governance tab
-- Audit Explorer tab
-- Compliance tab
-
----
-
-### 13_KAIRON_VERIFY — Public Verification Site (20 files, 244 KB)
-**What:** Public-facing website where anyone can paste a KTS proof and verify it.
-
----
-
-### 14_SENTINEL_STANDALONE — Policy Engine (10 files, 96 KB)
-**What:** Standalone Sentinel deployment for environments that need policy enforcement without the full pipeline.
-
----
-
-### 15_COMPLIANCE — Regulatory Mapping (12 files, 68 KB)
-**What:** EU AI Act, RBI FREE-AI, SEBI, and DPDP Act compliance report templates.
-
----
-
-### 16_SOVEREIGN — Air-Gapped Deployment (520 files, 38 MB)
-**What:** Complete containerized deployment for defense/government environments. Includes all dependencies for offline operation.
-
----
-
-## How Components Map to Products
-
-| Product | Components Used |
-|---------|----------------|
-| **KAIRON Trust Stamp** (Content) | 01_PRISM + 05_CCVL + 05_PCE + 05_VCP + 05_KVS |
-| **KAIRON Audit Chain** (Identity) | 02_AIP + 05_CHRONO + 07_KTS_VERIFY |
-| **KAIRON Sentinel Shield** (Governance) | 05_SENTINEL + 05_COMPASS + 05_BEACON + 14_SENTINEL |
-| **KAIRON Compliance Engine** (RegTech) | Full pipeline + 12_PILOT_KIT + 15_COMPLIANCE |
-| **KAIRON Sovereign Edition** (Defense) | Full pipeline + 16_SOVEREIGN + 03_AI_QBFT |
-
----
-
-## Quick Start
+## Build
 
 ```bash
-# Build all Rust services
-cd 05_SERVICES && cargo build --release
+cd 05_SERVICES/aip
+cargo build --release
+cargo test
 
-# Run the Gateway (orchestrates everything)
-cd 05_SERVICES/gateway && cargo run
-
-# Verify an artifact offline
-python 09_TOOLS/verify_offline.py <artifact.json>
+cd ../chrono
+cargo build --release
+cargo test
 ```
 
----
+## Required Environment
 
-© 2026 VANIAN TECHNOLOGIES PRIVATE LIMITED / SYNTRIASS LABS
+AIP listens on port `8081` by default. Required key/admin variables:
+
+- `AIP_SERVICE_TOKEN`: bearer token required for `/v1/identity/issue` and `/v1/identity/revoke`.
+- `AIP_KEY_PATH`: local development path for the Ed25519 seed used to sign identity JWTs.
+
+Optional AIP variables:
+
+- `AIP_PORT`: defaults to `8081`.
+- `AIP_DELEGATION_LOG_PATH`: defaults to `/var/lib/aip/delegation.jsonl`.
+- `AIP_REVOCATION_LOG_PATH`: defaults to `/var/lib/aip/revocation.jsonl`.
+- `AIP_ISSUER_URL`: defaults to `http://aip:8081` for the well-known discovery document.
+
+Chrono listens on port `8084` by default. Required key variable:
+
+- `CHRONO_KEY_PATH`: local development path for the Ed25519 seed used to sign trace exports.
+
+Optional Chrono variables:
+
+- `CHRONO_PORT`: defaults to `8084`.
+- `CHRONO_LOG_DIR`: defaults to `/data/chrono`.
+
+## Quickstart
+
+Run from the repository root.
+
+```bash
+export RUN_DIR="$(mktemp -d)"
+
+export AIP_SERVICE_TOKEN="local-admin-token"
+export AIP_KEY_PATH="$RUN_DIR/aip-signing.key"
+export AIP_DELEGATION_LOG_PATH="$RUN_DIR/aip-delegation.jsonl"
+export AIP_REVOCATION_LOG_PATH="$RUN_DIR/aip-revocation.jsonl"
+
+export CHRONO_KEY_PATH="$RUN_DIR/chrono-signing.key"
+export CHRONO_LOG_DIR="$RUN_DIR/chrono-log"
+
+(cd 05_SERVICES/aip && cargo run --release) >"$RUN_DIR/aip.log" 2>&1 &
+export AIP_PID=$!
+
+(cd 05_SERVICES/chrono && cargo run --release) >"$RUN_DIR/chrono.log" 2>&1 &
+export CHRONO_PID=$!
+
+for i in $(seq 1 40); do
+  curl -fsS http://127.0.0.1:8081/health >/dev/null &&
+  curl -fsS http://127.0.0.1:8084/health >/dev/null &&
+  break
+  sleep 0.25
+done
+
+export AGENT_ID="550e8400-e29b-41d4-a716-446655440000"
+curl -fsS -X POST http://127.0.0.1:8081/v1/identity/issue \
+  -H "Authorization: Bearer $AIP_SERVICE_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d "{\"agent_id\":\"$AGENT_ID\",\"agent_type\":\"service\",\"ttl_seconds\":3600}" \
+  > "$RUN_DIR/identity.json"
+
+python3 - "$RUN_DIR/identity.json" <<'PY'
+import json, sys
+doc = json.load(open(sys.argv[1]))
+assert doc["token"]
+print("identity issued")
+PY
+
+export TRACE_ID="$(python3 - <<'PY'
+import uuid
+print(uuid.uuid4())
+PY
+)"
+
+curl -fsS -X POST http://127.0.0.1:8084/v1/trace/begin \
+  -H "Content-Type: application/json" \
+  -d "{\"trace_id\":\"$TRACE_ID\",\"metadata\":{\"agent_id\":\"$AGENT_ID\"}}" \
+  > "$RUN_DIR/trace-begin.json"
+
+curl -fsS -X POST http://127.0.0.1:8084/v1/trace/append \
+  -H "Content-Type: application/json" \
+  -d "{\"trace_id\":\"$TRACE_ID\",\"event\":\"agent_action\",\"data\":{\"action\":\"demo.action\",\"agent_id\":\"$AGENT_ID\"}}" \
+  > "$RUN_DIR/trace-append.json"
+
+python3 - "$RUN_DIR/trace-append.json" <<'PY'
+import json, sys
+doc = json.load(open(sys.argv[1]))
+print(f"chrono appended sequence={doc['sequence']}")
+PY
+```
+
+The offline verifier requires both arguments shown in its usage: an artifact path and a 64-character hex Ed25519 public key.
+
+```bash
+python3 -m pip install --user pynacl
+
+python3 - "$RUN_DIR/trace-append.json" "$RUN_DIR/artifact.json" "$RUN_DIR/public_key.hex" <<'PY'
+import base64
+import hashlib
+import json
+import sys
+from nacl.signing import SigningKey
+
+append = json.load(open(sys.argv[1]))
+artifact_path = sys.argv[2]
+public_key_path = sys.argv[3]
+
+content_hash = hashlib.sha256(b"demo.action").hexdigest()
+decision_hash = hashlib.sha256(b"trusted-demo-decision").hexdigest()
+trace_id = append["trace_id"]
+timestamp = append["appended_at"]
+chain_position = append["sequence"]
+entry_hash = append["entry_hash"]
+proof_hash = hashlib.sha256(
+    f"{content_hash}|{decision_hash}|{trace_id}|{timestamp}|{chain_position}|{entry_hash}".encode()
+).hexdigest()
+
+signing_key = SigningKey.generate()
+public_key_hex = signing_key.verify_key.encode().hex()
+payload = f"KTSv1|KTS/v1|{content_hash}|{decision_hash}|{proof_hash}|{trace_id}|{chain_position}"
+signature = base64.b64encode(signing_key.sign(payload.encode()).signature).decode()
+
+artifact = {
+    "kts": {
+        "version": "KTS/v1",
+        "proof": {
+            "content_hash": content_hash,
+            "decision_hash": decision_hash,
+            "proof_hash": proof_hash,
+            "signature": signature
+        },
+        "audit": {
+            "trace_id": trace_id,
+            "timestamp": timestamp,
+            "chain_position": chain_position,
+            "entry_hash": entry_hash
+        }
+    }
+}
+
+json.dump(artifact, open(artifact_path, "w"), indent=2)
+open(public_key_path, "w").write(public_key_hex)
+print("artifact generated")
+PY
+
+python3 09_TOOLS/verify_offline.py "$RUN_DIR/artifact.json" "$(cat "$RUN_DIR/public_key.hex")"
+
+python3 - "$RUN_DIR/artifact.json" "$RUN_DIR/tampered-artifact.json" <<'PY'
+import json, sys
+doc = json.load(open(sys.argv[1]))
+doc["kts"]["proof"]["content_hash"] = "0" + doc["kts"]["proof"]["content_hash"][1:]
+json.dump(doc, open(sys.argv[2], "w"), indent=2)
+PY
+
+python3 09_TOOLS/verify_offline.py "$RUN_DIR/tampered-artifact.json" "$(cat "$RUN_DIR/public_key.hex")" || true
+```
+
+Stop the local services:
+
+```bash
+kill "$AIP_PID" "$CHRONO_PID"
+```
