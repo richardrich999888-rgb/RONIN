@@ -1,0 +1,27 @@
+[package]
+name = "mesh"
+version = "1.0.0"
+edition = "2021"
+authors = ["VANIAN TECHNOLOGIES PRIVATE LIMITED"]
+description = "MESH - IoT Swarm Intelligence Framework (Layer 5)"
+license = "Proprietary"
+repository = "https://github.com/vanian/kairon"
+
+[lib]
+name = "mesh"
+path = "src/lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+
+[features]
+default = []
+# Enable TPM 2.0 hardware support
+tpm2 = []
+# Enable ARM TrustZone support
+trustzone = []
+# Enable LoRaWAN mesh networking
+lorawan = []
+# Enable Bluetooth Mesh
+bluetooth-mesh = []
