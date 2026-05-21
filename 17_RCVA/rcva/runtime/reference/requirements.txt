@@ -1,0 +1,4 @@
+# Reference runtime — pinned exact versions
+# Any deviation from these versions changes the runtime_hash and will cause replay to refuse.
+cbor2==6.0.1
+cryptography==47.0.0

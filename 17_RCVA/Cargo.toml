@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rcva-types",
+    "crates/rcva-core",
+    "crates/rcva-liability",
+    "crates/rcva-exec",
+    "crates/rcva-test",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+
+[workspace.dependencies]
+rcva-types = { path = "crates/rcva-types" }
+rcva-core = { path = "crates/rcva-core" }
+rcva-liability = { path = "crates/rcva-liability" }
+rcva-exec = { path = "crates/rcva-exec" }
+sha3 = "0.10"
+thiserror = "2"
+proptest = "1"
