@@ -1,0 +1,31 @@
+# AEON Node.js services — execution-runtime, signal-ingestion, verification, policy-engine, telemetry.
+# Build from repo root: docker build -f infra/docker/Dockerfile.services -t aeon-services .
+# Use multi-stage: install deps, build workspace, then run a single service via CMD/entrypoint override.
+
+FROM node:20-bookworm-slim AS base
+WORKDIR /app
+
+FROM base AS deps
+COPY package.json package-lock.json* ./
+COPY libs/common-types libs/common-types
+COPY libs/event-schema libs/event-schema
+COPY services/execution-runtime services/execution-runtime
+COPY services/signal-ingestion services/signal-ingestion
+COPY services/verification services/verification
+COPY services/policy-engine services/policy-engine
+COPY services/telemetry services/telemetry
+RUN npm install
+
+FROM base AS builder
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build:libs && npm run build:services
+
+FROM node:20-bookworm-slim
+WORKDIR /app
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/libs ./libs
+COPY --from=builder /app/services ./services
+# Default: run execution-runtime; override with docker run ... <service-name>/dist/index.js
+CMD ["node", "services/execution-runtime/dist/index.js"]

@@ -1,0 +1,19 @@
+{
+  "name": "@aeon/event-bus",
+  "version": "0.1.0",
+  "description": "AEON internal event bus — routing, ordering tiers, replay; transport abstraction",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@aeon/event-schema": "*"
+  }
+}

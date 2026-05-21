@@ -1,0 +1,31 @@
+{
+  "name": "aeon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AEON — deterministic execution-layer protocol monorepo",
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:libs": "npm run build -w @aeon/common-types -w @aeon/event-schema -w @aeon/security -w @aeon/event-bus",
+    "build:services": "npm run build -w @aeon/execution-runtime -w @aeon/signal-ingestion -w @aeon/verification -w @aeon/policy-engine -w @aeon/telemetry -w @aeon/ledger -w @aeon/kernel-adapter",
+    "build:apps": "npm run build -w @aeon/dashboard -w @aeon/e2e",
+    "clean": "npm run clean --workspaces --if-present"
+  },
+  "workspaces": [
+    "libs/common-types",
+    "libs/event-schema",
+    "libs/security",
+    "libs/event-bus",
+    "services/execution-runtime",
+    "services/signal-ingestion",
+    "services/verification",
+    "services/policy-engine",
+    "services/telemetry",
+    "services/ledger",
+    "services/kernel-adapter",
+    "apps/dashboard",
+    "apps/e2e"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

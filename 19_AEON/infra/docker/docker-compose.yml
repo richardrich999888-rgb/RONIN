@@ -1,0 +1,41 @@
+# AEON local stack — event bus + kernel + one orchestration service.
+# No blockchain; kernel is stdin/stdout or event-stream only; services isolated.
+#
+# Architecture (see MONOREPO_ARCHITECTURE.md):
+#   signal-ingestion → verification → kernel → policy-engine → execution-runtime → telemetry
+#   All communication via events (NATS/Kafka); kernel has no network port.
+
+version: "3.9"
+
+services:
+  # Event bus (replace with NATS/Kafka in production)
+  event-bus:
+    image: nats:2-alpine
+    ports:
+      - "4222:4222"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8222/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  # Deterministic kernel — consumes verified events, emits state changes.
+  kernel:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.kernel
+    stdin_open: true
+    tty: false
+    # In production, event-bus adapter pipes events to kernel stdin and captures stdout.
+
+  # Single TS service for local dev (override CMD per service as needed).
+  execution-runtime:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.services
+    command: ["node", "services/execution-runtime/dist/index.js"]
+    env:
+      - NODE_ENV=development
+    depends_on:
+      event-bus:
+        condition: service_healthy

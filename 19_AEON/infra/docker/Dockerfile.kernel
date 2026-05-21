@@ -1,0 +1,14 @@
+# AEON kernel — Rust deterministic core. No network, no external deps at runtime.
+# Build from repo root: docker build -f infra/docker/Dockerfile.kernel -t aeon-kernel .
+
+FROM rust:1.75-bookworm AS builder
+WORKDIR /build
+
+COPY services/kernel /build
+RUN cargo build --release
+
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY --from=builder /build/target/release/aeon-kernel /usr/local/bin/aeon-kernel
+# Kernel consumes events from stdin/stream; no exposed ports by design.
+ENTRYPOINT ["/usr/local/bin/aeon-kernel"]
