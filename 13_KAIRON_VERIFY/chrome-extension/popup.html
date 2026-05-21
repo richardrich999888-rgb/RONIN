@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            background: #0c1018;
+            color: #f0f2f8;
+            width: 360px;
+            min-height: 200px;
+        }
+
+        /* ── Header ── */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .logo-icon {
+            width: 26px; height: 26px;
+            background: linear-gradient(135deg, #6385ff, #38bdf8);
+            border-radius: 6px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 12px; color: white;
+        }
+
+        .logo-name { font-size: 15px; font-weight: 700; }
+
+        .settings-btn {
+            background: none; border: none; cursor: pointer;
+            font-size: 16px; opacity: 0.4; transition: opacity 0.2s;
+        }
+        .settings-btn:hover { opacity: 0.8; }
+
+        /* ── Input Area ── */
+        .input-area {
+            padding: 16px 18px;
+        }
+
+        .input-label {
+            font-size: 11px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.8px;
+            color: #5a6480; margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            background: #111827;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: #f0f2f8;
+            font-family: inherit;
+            font-size: 13px;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            border-color: rgba(99, 133, 255, 0.4);
+        }
+
+        textarea::placeholder { color: #3a4560; }
+
+        .verify-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            background: #6385ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .verify-btn:hover { background: #5474ee; }
+        .verify-btn:disabled {
+            background: #2a3550;
+            cursor: not-allowed;
+            color: #5a6480;
+        }
+
+        .verify-btn.loading {
+            position: relative;
+            color: transparent;
+        }
+        .verify-btn.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 18px; height: 18px;
+            margin: -9px 0 0 -9px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ── Result ── */
+        .result {
+            padding: 0 18px 16px;
+            display: none;
+        }
+
+        .result.visible { display: block; }
+
+        .result-card {
+            background: #111827;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .result-verdict {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .verdict-label {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .verdict-label.human { color: #34d399; }
+        .verdict-label.ai { color: #f87171; }
+        .verdict-label.uncertain { color: #fbbf24; }
+
+        .verdict-conf {
+            font-size: 12px;
+            color: #5a6480;
+            margin-top: 4px;
+        }
+
+        .result-details {
+            padding: 10px 16px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .detail-row:last-child { border-bottom: none; }
+
+        .detail-key { color: #5a6480; }
+        .detail-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #8b95b0;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .detail-val.pass { color: #34d399; font-weight: 600; }
+        .detail-val.fail { color: #f87171; font-weight: 600; }
+
+        .reasons {
+            padding: 10px 16px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .reasons-title {
+            font-size: 11px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            color: #5a6480; margin-bottom: 6px;
+        }
+
+        .reason {
+            font-size: 11px;
+            color: #8b95b0;
+            padding: 3px 0;
+            line-height: 1.4;
+        }
+        .reason::before {
+            content: '• ';
+            color: #5a6480;
+        }
+
+        /* ── Error ── */
+        .error-box {
+            padding: 12px 16px;
+            background: rgba(248, 113, 113, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+            border-radius: 8px;
+            margin: 0 18px 16px;
+            font-size: 12px;
+            color: #f87171;
+            display: none;
+        }
+        .error-box.visible { display: block; }
+
+        /* ── Settings Panel ── */
+        .settings {
+            padding: 16px 18px;
+            display: none;
+        }
+        .settings.visible { display: block; }
+
+        .settings input {
+            width: 100%;
+            background: #111827;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 6px;
+            padding: 8px 10px;
+            color: #f0f2f8;
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            outline: none;
+            margin-bottom: 8px;
+        }
+
+        .settings label {
+            font-size: 11px; font-weight: 600;
+            color: #5a6480; text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block; margin-bottom: 4px;
+        }
+
+        .save-btn {
+            width: 100%; padding: 8px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 6px; color: #f0f2f8;
+            font-size: 12px; font-weight: 600;
+            cursor: pointer; transition: background 0.2s;
+            margin-top: 4px;
+        }
+        .save-btn:hover { background: rgba(255,255,255,0.1); }
+
+        /* ── Footer ── */
+        .footer {
+            padding: 10px 18px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            font-size: 10px; color: #3a4560;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">K</div>
+            <span class="logo-name">KAIRON Verify</span>
+        </div>
+        <button class="settings-btn" id="settingsToggle" title="Settings">⚙️</button>
+    </div>
+
+    <!-- Settings -->
+    <div class="settings" id="settingsPanel">
+        <label>Gateway URL</label>
+        <input type="text" id="gatewayUrl" placeholder="http://localhost:8080">
+        <label>API Key</label>
+        <input type="text" id="apiKey" placeholder="kairon-dev-key">
+        <button class="save-btn" id="saveSettings">Save Settings</button>
+    </div>
+
+    <!-- Input -->
+    <div class="input-area" id="inputArea">
+        <div class="input-label">Paste text to verify</div>
+        <textarea id="contentInput" placeholder="Paste any text here to check if it's AI-generated..."></textarea>
+        <button class="verify-btn" id="verifyBtn">🛡️ Verify Content</button>
+    </div>
+
+    <!-- Error -->
+    <div class="error-box" id="errorBox"></div>
+
+    <!-- Result -->
+    <div class="result" id="resultPanel">
+        <div class="result-card">
+            <div class="result-verdict">
+                <div class="verdict-label" id="verdictLabel">—</div>
+                <div class="verdict-conf" id="verdictConf">—</div>
+            </div>
+            <div class="result-details">
+                <div class="detail-row">
+                    <span class="detail-key">Trust Score</span>
+                    <span class="detail-val" id="trustScore">—</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">Risk Level</span>
+                    <span class="detail-val" id="riskLevel">—</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">Trace ID</span>
+                    <span class="detail-val" id="traceId">—</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">Latency</span>
+                    <span class="detail-val" id="latency">—</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-key">Proof</span>
+                    <span class="detail-val pass" id="proofStatus">—</span>
+                </div>
+            </div>
+            <div class="reasons" id="reasonsSection">
+                <div class="reasons-title">Decision Basis</div>
+                <div id="reasonsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">KAIRON Verify v1.0 — Proof, not detection.</div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

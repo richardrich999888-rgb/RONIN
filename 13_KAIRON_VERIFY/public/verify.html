@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIRON — Content Verification Proof</title>
+    <meta name="description" content="Independently verify the origin and authenticity of any content. Cryptographic proof powered by the KAIRON Trust Network.">
+    <meta property="og:title" content="KAIRON — Content Verification Proof">
+    <meta property="og:description" content="This content's origin has been cryptographically verified.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #06080f;
+            --surface: #0c1018;
+            --card: #111827;
+            --card-alt: #151c2c;
+            --border: rgba(255,255,255,0.06);
+            --border-active: rgba(99,133,255,0.3);
+            --text: #f0f2f8;
+            --text2: #8b95b0;
+            --dim: #4a5568;
+            --blue: #6385ff;
+            --cyan: #38bdf8;
+            --green: #34d399;
+            --amber: #fbbf24;
+            --red: #f87171;
+            --purple: #a78bfa;
+            --font: 'Inter', -apple-system, sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+        }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient */
+        body::before {
+            content: '';
+            position: fixed; top: -40%; left: -20%;
+            width: 140%; height: 140%;
+            background: radial-gradient(ellipse at 40% 30%, rgba(52,211,153,0.04) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* Nav */
+        .nav {
+            padding: 16px 24px;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(16px);
+            background: rgba(6,8,15,0.85);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+        .nav-mark {
+            width: 28px; height: 28px;
+            background: linear-gradient(135deg, #6385ff, #38bdf8, #34d399);
+            border-radius: 7px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 12px; color: white;
+        }
+        .nav-name { font-size: 16px; font-weight: 700; color: var(--text); }
+        .nav-right { font-size: 12px; color: var(--dim); }
+        .nav-right a { color: var(--blue); text-decoration: none; }
+
+        /* Main */
+        .main {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 48px 20px 80px;
+            position: relative; z-index: 1;
+        }
+
+        /* Hero Status */
+        .status-hero {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 0.6s ease;
+        }
+        .status-icon {
+            width: 72px; height: 72px;
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+        }
+        .status-icon.verified {
+            background: rgba(52,211,153,0.1);
+            border: 2px solid rgba(52,211,153,0.3);
+            box-shadow: 0 0 40px rgba(52,211,153,0.1);
+        }
+        .status-icon.synthetic {
+            background: rgba(248,113,113,0.1);
+            border: 2px solid rgba(248,113,113,0.3);
+            box-shadow: 0 0 40px rgba(248,113,113,0.1);
+        }
+        .status-icon.unverified {
+            background: rgba(251,191,36,0.1);
+            border: 2px solid rgba(251,191,36,0.3);
+            box-shadow: 0 0 40px rgba(251,191,36,0.1);
+        }
+        .status-label {
+            font-size: 14px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+        .status-label.verified { color: var(--green); }
+        .status-label.synthetic { color: var(--red); }
+        .status-label.unverified { color: var(--amber); }
+
+        .status-title {
+            font-size: 28px; font-weight: 800;
+            letter-spacing: -0.5px; margin-bottom: 8px;
+        }
+        .status-sub {
+            font-size: 14px; color: var(--text2); max-width: 400px;
+            margin: 0 auto; line-height: 1.5;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            animation: fadeInUp 0.5s ease both;
+        }
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+        .card:nth-child(4) { animation-delay: 0.3s; }
+
+        .card-header {
+            padding: 16px 20px 12px;
+            font-size: 12px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px;
+            color: var(--dim);
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .card-badge {
+            font-size: 10px; padding: 2px 8px;
+            border-radius: 12px; font-weight: 600;
+        }
+        .card-badge.pass { background: rgba(52,211,153,0.1); color: var(--green); }
+        .card-badge.fail { background: rgba(248,113,113,0.1); color: var(--red); }
+
+        .card-body { padding: 16px 20px; }
+
+        .row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            font-size: 13px;
+        }
+        .row:last-child { border-bottom: none; }
+        .row-key { color: var(--dim); font-weight: 500; }
+        .row-val {
+            font-family: var(--mono); font-size: 12px;
+            color: var(--text2);
+            max-width: 320px; text-align: right;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .row-val.pass { color: var(--green); font-weight: 600; font-family: var(--font); }
+        .row-val.fail { color: var(--red); font-weight: 600; font-family: var(--font); }
+        .row-val.warn { color: var(--amber); font-weight: 600; font-family: var(--font); }
+
+        /* Author card */
+        .author-row {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 0;
+        }
+        .author-avatar {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 16px; color: white;
+            flex-shrink: 0;
+        }
+        .author-info { flex: 1; }
+        .author-name { font-size: 15px; font-weight: 600; }
+        .author-did { font-size: 11px; font-family: var(--mono); color: var(--dim); margin-top: 2px; }
+        .author-trust {
+            text-align: right;
+        }
+        .trust-score {
+            font-size: 20px; font-weight: 700; color: var(--green);
+        }
+        .trust-label {
+            font-size: 10px; color: var(--dim); text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Timeline */
+        .timeline { padding: 0; }
+        .tl-entry {
+            display: flex; gap: 14px; padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .tl-entry:last-child { border-bottom: none; }
+        .tl-dot-col {
+            display: flex; flex-direction: column; align-items: center;
+            width: 20px; flex-shrink: 0; padding-top: 4px;
+        }
+        .tl-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .tl-dot.green { background: var(--green); box-shadow: 0 0 8px rgba(52,211,153,0.4); }
+        .tl-dot.blue { background: var(--blue); box-shadow: 0 0 8px rgba(99,133,255,0.4); }
+        .tl-dot.cyan { background: var(--cyan); box-shadow: 0 0 8px rgba(56,189,248,0.4); }
+        .tl-line {
+            width: 2px; flex: 1;
+            background: rgba(255,255,255,0.04);
+            margin-top: 4px;
+        }
+        .tl-content { flex: 1; }
+        .tl-title { font-size: 13px; font-weight: 600; }
+        .tl-desc { font-size: 12px; color: var(--dim); margin-top: 2px; }
+        .tl-time {
+            font-size: 10px; font-family: var(--mono);
+            color: var(--dim); margin-top: 4px;
+        }
+
+        /* Verify yourself */
+        .verify-yourself {
+            text-align: center; padding: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .verify-title {
+            font-size: 14px; font-weight: 600; margin-bottom: 6px;
+        }
+        .verify-desc {
+            font-size: 12px; color: var(--dim); margin-bottom: 16px;
+        }
+        .verify-code {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--text2);
+            text-align: left;
+            overflow-x: auto;
+        }
+
+        /* CTA */
+        .cta-bar {
+            text-align: center;
+            margin-top: 32px;
+            animation: fadeInUp 0.5s ease 0.4s both;
+        }
+        .cta-bar a {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--blue); color: white;
+            padding: 12px 28px; border-radius: 10px;
+            text-decoration: none; font-size: 14px; font-weight: 600;
+            transition: all 0.2s;
+        }
+        .cta-bar a:hover {
+            background: #5474ee; transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(99,133,255,0.3);
+        }
+        .cta-sub {
+            font-size: 12px; color: var(--dim); margin-top: 12px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center; padding: 24px;
+            font-size: 11px; color: var(--dim);
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+        .footer a { color: var(--blue); text-decoration: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .main { padding: 32px 16px 60px; }
+            .status-title { font-size: 22px; }
+            .row-val { max-width: 180px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="nav-logo">
+            <div class="nav-mark">K</div>
+            <span class="nav-name">KAIRON</span>
+        </a>
+        <span class="nav-right">
+            <a href="/">verify.kairon.io</a>
+        </span>
+    </nav>
+
+    <main class="main">
+        <!-- Status Hero -->
+        <div class="status-hero">
+            <div class="status-icon verified" id="statusIcon">🛡️</div>
+            <div class="status-label verified" id="statusLabel">ORIGIN: VERIFIED</div>
+            <h1 class="status-title" id="statusTitle">This content's origin is cryptographically verified</h1>
+            <p class="status-sub" id="statusSub">
+                The author signed this content before publishing. The signature, hash chain, and provenance have been independently verified.
+            </p>
+        </div>
+
+        <!-- Author -->
+        <div class="card">
+            <div class="card-header">
+                <span>Author</span>
+                <span class="card-badge pass">Verified Identity</span>
+            </div>
+            <div class="card-body">
+                <div class="author-row">
+                    <div class="author-avatar">AJ</div>
+                    <div class="author-info">
+                        <div class="author-name">Alice Johnson</div>
+                        <div class="author-did">did:ktn:author:alice-johnson-2026</div>
+                    </div>
+                    <div class="author-trust">
+                        <div class="trust-score">0.98</div>
+                        <div class="trust-label">Trust Score</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <span class="row-key">Total verifications</span>
+                    <span class="row-val">1,247</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Verified origin rate</span>
+                    <span class="row-val pass">96.1%</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Linked domain</span>
+                    <span class="row-val pass">✓ reuters.com</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Active since</span>
+                    <span class="row-val">Jan 15, 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cryptographic Proof -->
+        <div class="card">
+            <div class="card-header">
+                <span>Cryptographic Proof</span>
+                <span class="card-badge pass">All Checks Pass</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <span class="row-key">Signature</span>
+                    <span class="row-val pass">✓ Ed25519 valid</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Content integrity</span>
+                    <span class="row-val pass">✓ SHA-256 match</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Hash chain</span>
+                    <span class="row-val pass">✓ 5 entries intact</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Temporal validity</span>
+                    <span class="row-val pass">✓ Timestamp valid</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Reproducible</span>
+                    <span class="row-val pass">✓ Deterministic</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Trace ID</span>
+                    <span class="row-val">f47ac10b-58cc-4372-a567</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Content hash</span>
+                    <span class="row-val">sha256:e3b0c442...6fb924</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Key fingerprint</span>
+                    <span class="row-val">sha256:a4f9c8d2</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Provenance Analysis -->
+        <div class="card">
+            <div class="card-header">
+                <span>Provenance Analysis</span>
+                <span class="card-badge pass">Score: 0.96</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <span class="row-key">Origin classification</span>
+                    <span class="row-val pass">Verified (Human-authored)</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Provenance score</span>
+                    <span class="row-val">0.9614</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Confidence</span>
+                    <span class="row-val">96.2%</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Content type</span>
+                    <span class="row-val">text/article</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">AI model detected</span>
+                    <span class="row-val pass">None</span>
+                </div>
+                <div class="row">
+                    <span class="row-key">Pipeline version</span>
+                    <span class="row-val">KTS/v1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attestations -->
+        <div class="card">
+            <div class="card-header">
+                <span>Attestations</span>
+                <span class="card-badge pass">2 attestations</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <span class="row-key">Reuters Fact Check</span>
+                    <span class="row-val pass">✓ Editorial review confirmed</span>
+                </div>
+                <div class="row">
+                    <span class="row-key" style="padding-left: 16px; font-size: 11px;">Attested</span>
+                    <span class="row-val" style="font-size: 10px;">2026-04-01 11:00 UTC</span>
+                </div>
+                <div class="row" style="margin-top: 8px;">
+                    <span class="row-key">Domain Verification</span>
+                    <span class="row-val pass">✓ reuters.com (DNS-TXT)</span>
+                </div>
+                <div class="row">
+                    <span class="row-key" style="padding-left: 16px; font-size: 11px;">Verified</span>
+                    <span class="row-val" style="font-size: 10px;">2026-04-01 10:16 UTC</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Provenance Timeline -->
+        <div class="card">
+            <div class="card-header">
+                <span>Provenance Timeline</span>
+            </div>
+            <div class="card-body">
+                <div class="timeline">
+                    <div class="tl-entry">
+                        <div class="tl-dot-col">
+                            <div class="tl-dot green"></div>
+                            <div class="tl-line"></div>
+                        </div>
+                        <div class="tl-content">
+                            <div class="tl-title">Content Signed</div>
+                            <div class="tl-desc">Author signed with Ed25519 key (did:ktn:author:alice-johnson-2026)</div>
+                            <div class="tl-time">2026-04-01 10:15:29.800 UTC</div>
+                        </div>
+                    </div>
+                    <div class="tl-entry">
+                        <div class="tl-dot-col">
+                            <div class="tl-dot blue"></div>
+                            <div class="tl-line"></div>
+                        </div>
+                        <div class="tl-content">
+                            <div class="tl-title">Origin Analyzed</div>
+                            <div class="tl-desc">PRISM + NECA + PCE multi-signal analysis → provenance score 0.96</div>
+                            <div class="tl-time">2026-04-01 10:15:30.050 UTC</div>
+                        </div>
+                    </div>
+                    <div class="tl-entry">
+                        <div class="tl-dot-col">
+                            <div class="tl-dot blue"></div>
+                            <div class="tl-line"></div>
+                        </div>
+                        <div class="tl-content">
+                            <div class="tl-title">Proof Anchored</div>
+                            <div class="tl-desc">VCP cryptographic proof + Chrono hash-chain entry #3</div>
+                            <div class="tl-time">2026-04-01 10:15:30.127 UTC</div>
+                        </div>
+                    </div>
+                    <div class="tl-entry">
+                        <div class="tl-dot-col">
+                            <div class="tl-dot cyan"></div>
+                            <div class="tl-line"></div>
+                        </div>
+                        <div class="tl-content">
+                            <div class="tl-title">Domain Verified</div>
+                            <div class="tl-desc">DNS-TXT record confirms reuters.com ownership</div>
+                            <div class="tl-time">2026-04-01 10:16:00.000 UTC</div>
+                        </div>
+                    </div>
+                    <div class="tl-entry">
+                        <div class="tl-dot-col">
+                            <div class="tl-dot green"></div>
+                        </div>
+                        <div class="tl-content">
+                            <div class="tl-title">Editorial Review Attested</div>
+                            <div class="tl-desc">Reuters Fact Check independently confirmed content</div>
+                            <div class="tl-time">2026-04-01 11:00:00.000 UTC</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verify Yourself -->
+        <div class="card">
+            <div class="verify-yourself">
+                <div class="verify-title">Verify It Yourself</div>
+                <div class="verify-desc">
+                    No KAIRON account needed. Download the envelope and verify with any Ed25519 library.
+                </div>
+                <div class="verify-code">
+<span style="color: var(--dim);"># Download the KTN envelope</span>
+curl https://verify.kairon.io/api/v1/proof/f47ac10b \
+  -o envelope.ktn.json
+
+<span style="color: var(--dim);"># Verify offline (no network needed)</span>
+ktn verify envelope.ktn.json
+<span style="color: var(--green);">✓ Origin: Verified</span>
+<span style="color: var(--green);">✓ Signature: Ed25519 valid</span>
+<span style="color: var(--green);">✓ Chain: 5 entries intact</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-bar">
+            <a href="/">Add KAIRON Verify to Your Content →</a>
+            <div class="cta-sub">2 lines of code. Free for 1,000 verifications/month.</div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        Powered by the <a href="/">KAIRON Trust Network</a> (KTN/1.0)
+        · <a href="/">Protocol Spec</a>
+        · <a href="/">API Docs</a>
+        · This proof is permanent and independently verifiable.
+    </footer>
+</body>
+</html>
