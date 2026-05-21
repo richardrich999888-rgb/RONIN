@@ -1,0 +1,27 @@
+[package]
+name = "cortex"
+version = "1.0.0"
+edition = "2021"
+authors = ["VANIAN TECHNOLOGIES PRIVATE LIMITED"]
+description = "CORTEX - Neuromorphic/Quantum Hybrid Compute Layer (Layer 6)"
+license = "Proprietary"
+repository = "https://github.com/vanian/kairon"
+
+[lib]
+name = "cortex"
+path = "src/lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+
+[features]
+default = []
+# Enable Intel Loihi support
+loihi = []
+# Enable IBM TrueNorth support
+truenorth = []
+# Enable quantum hardware support
+qiskit = []
+# Enable Cirq support
+cirq = []
