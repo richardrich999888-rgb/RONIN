@@ -1,0 +1,13 @@
+[package]
+name    = "kairon-contracts"
+version = "0.1.0"
+edition = "2021"
+description = "Shared contract types for the KAIRON Trust Pipeline. Import this crate in every Rust service."
+
+[lib]
+# File lives at contracts/types.rs (not the conventional src/lib.rs)
+# so it sits next to the Python equivalent for easy diff-review.
+path = "types.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
