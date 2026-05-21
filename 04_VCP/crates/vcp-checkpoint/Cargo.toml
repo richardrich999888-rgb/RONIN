@@ -1,0 +1,16 @@
+[package]
+name = "vcp-checkpoint"
+description = "Checkpoint verification and Merkle trees for VCP (Section 8)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+vcp-types = { workspace = true }
+vcp-commitment = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

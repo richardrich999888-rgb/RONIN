@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/vcp-types",
+    "crates/vcp-commitment",
+    "crates/vcp-canonical",
+    "crates/vcp-cognoprint",
+    "crates/vcp-checkpoint",
+    "crates/vcp-cmdag",
+    "crates/vcp-cascade",
+    "crates/vcp-temporal",
+    "crates/vcp-differential",
+    "crates/vcp-escalation",
+    "crates/vcp-physics",
+    "crates/vcp-wire",
+    "crates/vcp-audit",
+    "crates/vcp-verifier",
+    "crates/vcp-tests",
+    "crates/vcp-runtime",
+    "crates/vcp-cli",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.75"
+license = "LicenseRef-Proprietary"
+repository = "https://github.com/vanian-technologies/vcp-core"
+
+[workspace.dependencies]
+# Core dependencies (pinned)
+sha2 = "=0.10.8"
+thiserror = "=1.0.63"
+serde = { version = "=1.0.204", features = ["derive"] }
+rand = "=0.8.5"
+ed25519-dalek = { version = "=2.1.1", features = ["rand_core"] }
+ciborium = "=0.2.2"
+
+# Dev dependencies (pinned)
+proptest = "=1.4.0"
+criterion = "=0.5.1"
+
+# Internal crates
+vcp-types = { path = "crates/vcp-types" }
+vcp-commitment = { path = "crates/vcp-commitment" }
+vcp-canonical = { path = "crates/vcp-canonical" }
+vcp-cognoprint = { path = "crates/vcp-cognoprint" }
+vcp-checkpoint = { path = "crates/vcp-checkpoint" }
+vcp-cmdag = { path = "crates/vcp-cmdag" }
+vcp-cascade = { path = "crates/vcp-cascade" }
+vcp-temporal = { path = "crates/vcp-temporal" }
+vcp-differential = { path = "crates/vcp-differential" }
+vcp-escalation = { path = "crates/vcp-escalation" }
+vcp-physics = { path = "crates/vcp-physics" }
+vcp-wire = { path = "crates/vcp-wire" }
+vcp-audit = { path = "crates/vcp-audit" }
+vcp-verifier = { path = "crates/vcp-verifier" }
+vcp-tests = { path = "crates/vcp-tests" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"

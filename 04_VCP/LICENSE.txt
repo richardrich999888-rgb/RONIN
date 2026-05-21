@@ -1,0 +1,16 @@
+PROPRIETARY SOFTWARE LICENSE
+
+Copyright (c) 2024-2025 Vanian Technologies Private Limited.
+All rights reserved.
+
+This software and associated documentation files (the "Software") are the
+exclusive property of Vanian Technologies Private Limited ("Vanian"). The
+Software is protected by copyright laws, trade secret laws, and international
+treaty provisions.
+
+UNAUTHORIZED COPYING, MODIFICATION, DISTRIBUTION, OR USE OF THIS SOFTWARE,
+IN WHOLE OR IN PART, IS STRICTLY PROHIBITED.
+
+Patent Pending — Verifiable Cognition Protocol (VCP) v0.2.0
+
+For licensing inquiries, contact: legal@vanian.tech

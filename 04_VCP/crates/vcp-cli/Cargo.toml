@@ -1,0 +1,19 @@
+[package]
+name = "vcp-cli"
+description = "CLI tool for VCP cognition verification: run, replay, verify"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "vcp-cli"
+path = "src/main.rs"
+
+[dependencies]
+vcp-runtime = { path = "../vcp-runtime" }
+vcp-types = { workspace = true }
+serde = { workspace = true }
+serde_json = "1.0"
+ed25519-dalek = { workspace = true }
+rand = { workspace = true }

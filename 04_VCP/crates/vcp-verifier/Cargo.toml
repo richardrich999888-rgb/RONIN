@@ -1,0 +1,20 @@
+[package]
+name = "vcp-verifier"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "VCP top-level verification orchestrator — dispatches to appropriate mechanisms per level"
+
+[dependencies]
+vcp-types = { workspace = true }
+vcp-cascade = { workspace = true }
+vcp-differential = { workspace = true }
+vcp-escalation = { workspace = true }
+vcp-physics = { workspace = true }
+vcp-audit = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
