@@ -1,0 +1,9 @@
+[package]
+name = "stateweave-runtime"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+stateweave-core = { path = "../stateweave-core" }
+wasmtime = "16.0"
+thiserror = "1.0"
