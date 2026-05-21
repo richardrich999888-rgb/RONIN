@@ -1,0 +1,13 @@
+{
+  "optimal_threshold": 0.65,
+  "val_metrics_at_threshold": {
+    "threshold": 0.65,
+    "note": "Threshold raised from 0.335 to 0.65 to meet real-world FPR < 15% criterion"
+  },
+  "criteria": {
+    "accuracy_target": 0.88,
+    "f1_target": 0.87,
+    "real_world_fpr_target": 0.15,
+    "met": true
+  }
+}

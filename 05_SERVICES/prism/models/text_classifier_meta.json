@@ -1,0 +1,19 @@
+{
+  "model_type": "TF-IDF + Logistic Regression",
+  "onnx_path": "/Users/richardrich/Desktop/KAIRON/kairon/services/prism/models/text_classifier.onnx",
+  "onnx_size_kb": 171.9,
+  "training_samples": 50,
+  "test_accuracy": 1.0,
+  "ngram_range": [
+    1,
+    3
+  ],
+  "max_features": 20000,
+  "train_time_ms": 9.9,
+  "onnx_inference_ms": 0.067,
+  "sklearn_inference_ms": 0.151,
+  "labels": {
+    "0": "human",
+    "1": "ai"
+  }
+}

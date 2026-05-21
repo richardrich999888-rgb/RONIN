@@ -1,0 +1,25 @@
+[package]
+name        = "kairon-lineage"
+version     = "0.1.0"
+edition     = "2021"
+description = "KAIRON Lineage — Training Provenance Attestation (port :8098)"
+
+[[bin]]
+name = "kairon-lineage"
+path = "src/main.rs"
+
+[dependencies]
+axum              = "0.7"
+tokio             = { version = "1", features = ["full"] }
+serde             = { version = "1", features = ["derive"] }
+serde_json        = "1"
+sha2              = "0.10"
+hex               = "0.4"
+uuid              = { version = "1", features = ["v4"] }
+tracing           = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+kairon-contracts  = { path = "../../contracts" }
+
+[dev-dependencies]
+sha2 = "0.10"
+hex  = "0.4"

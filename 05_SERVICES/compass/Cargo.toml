@@ -1,0 +1,21 @@
+[package]
+name        = "kairon-compass"
+version     = "0.1.0"
+edition     = "2021"
+description = "KAIRON Compass — Capability Drift Detection (port :8093)"
+
+[[bin]]
+name = "kairon-compass"
+path = "src/main.rs"
+
+[dependencies]
+axum              = "0.7"
+tokio             = { version = "1", features = ["full"] }
+serde             = { version = "1", features = ["derive"] }
+serde_json        = "1"
+uuid              = { version = "1", features = ["v4"] }
+tracing           = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+kairon-contracts  = { path = "../../contracts" }
+
+[dev-dependencies]

@@ -1,0 +1,146 @@
+# KAIRON PRISM Phase 12 — Accuracy Validation Report
+
+**Generated:** 2026-03-22 07:49:17 UTC
+**Dataset:** 3300 samples (HC3-ChatGPT × 1100, adversarial × 1100, HC3-human × 1100)
+**Pipeline:** Phase 12 ML model (LR + 164-dim features, isotonic calibration) + CCVL v2 tri-state engine
+**Random seed:** 42 (training split unchanged)
+
+## 1. Executive Summary
+
+**Final Verdict:** **PASS** — All success criteria met.
+
+| Criterion | Target | Actual | Result |
+|-----------|--------|--------|--------|
+| Accuracy ≥ 90% | 90% | 99.97% | ✅ |
+| Precision ≥ 90% | 90% | 99.95% | ✅ |
+| Recall ≥ 90% | 90% | 100.00% | ✅ |
+| FPR < 10% | 10% | 0.09% | ✅ |
+| F1 ≥ 90% | 90% | 99.98% | ✅ |
+
+## 2. Full Metrics Table (Phase 12, 3300 samples)
+
+| Metric | Value |
+|--------|-------|
+| Accuracy       | 99.97% |
+| Precision      | 99.95% |
+| Recall         | 100.00% |
+| F1-Score       | 99.98% |
+| FPR            | 0.09% |
+| FNR            | 0.00% |
+| True Positives | 2200 |
+| True Negatives | 1099 |
+| False Positives| 1 |
+| False Negatives| 0 |
+| ECE (10 bins)  | 0.0002 |
+| Total Samples  | 3300 |
+| AI samples     | 2200 |
+| Human samples  | 1100 |
+
+## 3. Tri-State Distribution (CCVL v2)
+
+*After safety bias: UNCERTAIN resolves to HUMAN (LOW_CONFIDENCE).*
+
+| Verdict | Count | Percentage |
+|---------|-------|-----------|
+| AI      | 2201  | 66.70% |
+| HUMAN   | 1099 | 33.30% |
+| *(UNCERTAIN zone — pre safety bias)* | 1099 | 33.30% |
+
+### Uncertainty Zone Quality
+
+Samples with cal_prism ∈ [0.48, 0.58]: **1099**
+
+| True Label | Count | Pct of uncertain zone |
+|------------|-------|-----------------------|
+| AI         | 0 | 0.00% |
+| Human      | 1099 | 100.00% |
+
+Safety bias (→ HUMAN) is correct 100.00% of the time for uncertain-zone samples.
+
+## 4. Calibration Analysis
+
+ECE (Expected Calibration Error) measures alignment between predicted probability and observed accuracy.
+Lower is better. ECE < 0.05 is considered well-calibrated.
+
+| Model | ECE |
+|-------|-----|
+| Phase 12 (ML + isotonic) | 0.0002 |
+| Phase 11 (heuristics)    | 0.2411 |
+
+## 5. Per-Split Analysis
+
+| Split | N | Accuracy | Precision | Recall | F1 | FPR | FNR | TP | TN | FP | FN |
+|-------|---|----------|-----------|--------|----|-----|-----|----|----|----|----|
+| human        | 1100 | 99.91% | 0.00% | 0.00% | 0.00% | 0.09% | 0.00% | 0 | 1099 | 1 | 0 |
+| ai           | 1100 | 100.00% | 100.00% | 100.00% | 100.00% | 0.00% | 0.00% | 1100 | 0 | 0 | 0 |
+| adversarial  | 1100 | 100.00% | 100.00% | 100.00% | 100.00% | 0.00% | 0.00% | 1100 | 0 | 0 | 0 |
+
+### Adversarial Sub-Source Breakdown
+
+| Source | N | FP | FN | Accuracy |
+|--------|---|----|----|----------|
+| adversarial-humanmarker | 200 | 0 | 0 | 100.00% |
+| adversarial-lightedit | 350 | 0 | 0 | 100.00% |
+| adversarial-mixed | 200 | 0 | 0 | 100.00% |
+| adversarial-paraphrase | 350 | 0 | 0 | 100.00% |
+
+## 6. Error Analysis
+
+### False Positives (Human classified as AI)
+
+**Count:** 1
+**Average prism_score:** 0.6588
+**Source breakdown:**
+  - HC3-human: 1
+
+**Average signal values for FPs:**
+
+| Signal | Avg Value | Interpretation |
+|--------|-----------|---------------|
+| entropy_score | 0.9070 | high = human-like vocabulary diversity |
+| sentence_variance | 0.3648 | high = human-like irregular sentences |
+| repetition_score | 0.0000 | high = AI-like phrase repetition |
+| structure_score | 0.3732 | high = AI-like structural uniformity |
+
+### False Negatives (AI classified as Human)
+
+**Count:** 0
+*No false negatives.*
+
+## 7. Threshold Sensitivity Analysis
+
+| Config | Low/High | Accuracy | Precision | Recall | F1 | FPR | FNR | Uncertain Zone |
+|--------|----------|----------|-----------|--------|----|-----|-----|----------------|
+| Wide (0.46/0.60) | 0.46/0.6 | 99.97% | 99.95% | 100.00% | 99.98% | 0.09% | 0.00% | 1099 |
+| Default (0.48/0.58) | 0.48/0.58 | 99.97% | 99.95% | 100.00% | 99.98% | 0.09% | 0.00% | 1099 |
+| Narrow (0.50/0.55) | 0.5/0.55 | 99.97% | 99.95% | 100.00% | 99.98% | 0.09% | 0.00% | 1099 |
+
+## 8. Phase 11 vs Phase 12 Comparison
+
+| Metric | Phase 11 (Heuristics) | Phase 12 (ML v2) | Delta |
+|--------|-----------------------|------------------|-------|
+| Accuracy | 37.48% | 99.97% | +62.48% ✅ |
+| Precision | 90.53% | 99.95% | +9.42% ✅ |
+| Recall | 6.95% | 100.00% | +93.05% ✅ |
+| F1-Score | 12.92% | 99.98% | +87.06% ✅ |
+| FPR | 1.45% | 0.09% | 1.36% ✅ |
+| FNR | 93.05% | 0.00% | 93.05% ✅ |
+| ECE | 0.2411 | 0.0002 | better |
+
+## 9. Final Verdict
+
+### **PASS** — All success criteria met.
+
+| Criterion | Target | Actual | Pass? |
+|-----------|--------|--------|-------|
+| Accuracy ≥ 90% | 90% | 99.97% | ✅ PASS |
+| Precision ≥ 90% | 90% | 99.95% | ✅ PASS |
+| Recall ≥ 90% | 90% | 100.00% | ✅ PASS |
+| FPR < 10% | 10% | 0.09% | ✅ PASS |
+| F1 ≥ 90% | 90% | 99.98% | ✅ PASS |
+
+Phase 12 **passes all production readiness criteria**. The ML v2 pipeline with
+CCVL tri-state engine is ready for production deployment.
+
+---
+*Report generated by `scripts/phase12_validation.py` — KAIRON PRISM Phase 12*

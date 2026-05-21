@@ -1,0 +1,17 @@
+default:
+  fpr_target: 0.05
+  uncertainty_zone: [0.48, 0.58]
+  default_bias: human
+  provenance_override: true
+
+clients:
+  gov-regulator:
+    fpr_target: 0.03
+    uncertainty_zone: [0.46, 0.56]
+    default_bias: human
+    provenance_override: true
+  media-platform:
+    fpr_target: 0.07
+    uncertainty_zone: [0.50, 0.60]
+    default_bias: human
+    provenance_override: false
