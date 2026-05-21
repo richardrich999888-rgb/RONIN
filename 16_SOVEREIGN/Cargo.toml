@@ -1,0 +1,25 @@
+[package]
+name = "sovereign"
+version = "1.0.0"
+edition = "2021"
+authors = ["VANIAN TECHNOLOGIES PRIVATE LIMITED"]
+description = "SOVEREIGN - Multi-Agent AI Federation Framework (Layer 2)"
+license = "Proprietary"
+repository = "https://github.com/vanian/kairon"
+
+[lib]
+name = "sovereign"
+path = "src/lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+
+[features]
+default = []
+# Enable hardware security module support
+hsm = []
+# Enable distributed ledger integration
+ledger = []
+# Enable W3C DID resolution
+did-resolver = []
