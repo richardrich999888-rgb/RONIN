@@ -1,0 +1,42 @@
+[package]
+name = "axiom"
+version = "0.1.0"
+edition = "2021"
+authors = ["Katta Naga Sri Ganesh <ganesh@syntriass.com>"]
+license = "Apache-2.0"
+description = "Algebraic eXecution with Identity-Ordered Materialization - A deterministic dataflow runtime"
+repository = "https://github.com/syntriass/axiom"
+keywords = ["computation", "caching", "dataflow", "deterministic", "memoization"]
+categories = ["caching", "data-structures", "algorithms"]
+
+[dependencies]
+# Cryptographic hashing for content addressing
+blake3 = "1.5"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Concurrent data structures
+dashmap = "5.5"
+parking_lot = "0.12"
+
+# Parallel execution
+rayon = "1.8"
+
+# Error handling
+thiserror = "1.0"
+
+# Unique identifiers
+uuid = { version = "1.6", features = ["v4", "serde"] }
+
+# Hex encoding
+hex = "0.4"
+
+[dev-dependencies]
+criterion = "0.5"
+proptest = "1.4"
+
+[[bench]]
+name = "expression"
+harness = false
