@@ -1,0 +1,41 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "bin/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Katta Naga Sri Ganesh <architect@syntriass.com>"]
+license = "Proprietary"
+description = "AVEG (Adaptive Vector Execution Grid) - Sovereign Compute Runtime"
+
+[workspace.dependencies]
+# The Reactor Backend (Linux 5.10+ IO_Uring)
+io-uring = "0.6"
+# Memory Mapping for the Arena
+memmap2 = "0.9"
+# Asynchronous Runtime (Primitive)
+polling = "3.0"
+# Zero-Copy Serialization
+rkyv = "0.7"
+# SIMD Intrinsics (Vector Math)
+simd-json = "0.13"
+# Logging & Tracing (For STQC Audit)
+tracing = "0.1"
+tracing-subscriber = "0.3"
+# Error handling
+thiserror = "1.0"
+# Low-level OS interfaces
+libc = "0.2"
+# Protocol Buffers
+prost = "0.12"
+prost-types = "0.12"
+
+[profile.release]
+opt-level = 3           # Max Optimization
+lto = "fat"             # Link Time Optimization (Whole Program Analysis)
+codegen-units = 1       # Slower build, faster code
+panic = "abort"         # Remove stack unwinding (Crash fast, don't clean up)
+
+[profile.release.build-override]
+opt-level = 3

@@ -1,0 +1,32 @@
+[package]
+name = "aveg-kernel"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "The UNSAFE Core - Zero-Copy Arena & Impulse Reactor"
+
+[features]
+default = []
+avx2 = []  # Enable AVX2 SIMD optimizations
+
+[dependencies]
+# Memory Mapping for the Arena
+memmap2 = { workspace = true }
+# Error handling
+thiserror = { workspace = true }
+# Low-level OS interfaces
+libc = { workspace = true }
+# Tracing
+tracing = { workspace = true }
+
+# IO_Uring - Linux only
+[target.'cfg(target_os = "linux")'.dependencies]
+io-uring = { workspace = true }
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "arena"
+harness = false

@@ -1,0 +1,58 @@
+syntax = "proto3";
+package aveg.impulse;
+
+// The Atomic Unit of Work in AVEG
+// This message flows through the Impulse Reactor
+message VectorImpulse {
+  // Sequence ID for determinism and replay
+  uint64 sequence_id = 1;
+  
+  // Pointer to Arena slot (NOT the data itself - Zero-Copy!)
+  // In wire format, this is the slot index
+  uint64 payload_slot = 2;
+  
+  // Length of the actual payload in the slot
+  uint32 payload_len = 3;
+  
+  // Operation code
+  OpCode op_code = 4;
+  
+  // Timestamp (nanoseconds since epoch)
+  uint64 timestamp_ns = 5;
+  
+  // Entropy level (calculated by TFEC)
+  float entropy_level = 6;
+}
+
+// Operation codes for the reactor
+enum OpCode {
+  OP_CODE_UNSPECIFIED = 0;
+  OP_CODE_EXECUTE = 1;      // Execute vector math
+  OP_CODE_STORE = 2;        // Store to persistent storage
+  OP_CODE_FORWARD = 3;      // Forward to network
+  OP_CODE_COMPRESS = 4;     // Apply TFEC compression
+  OP_CODE_DECOMPRESS = 5;   // Decompress TFEC data
+}
+
+// Response from the reactor
+message ImpulseResponse {
+  // Original sequence ID
+  uint64 sequence_id = 1;
+  
+  // Result code
+  ResultCode result = 2;
+  
+  // Result slot (if applicable)
+  uint64 result_slot = 3;
+  
+  // Processing time in nanoseconds
+  uint64 processing_time_ns = 4;
+}
+
+// Result codes
+enum ResultCode {
+  RESULT_CODE_UNSPECIFIED = 0;
+  RESULT_CODE_SUCCESS = 1;
+  RESULT_CODE_ERROR = 2;
+  RESULT_CODE_TIMEOUT = 3;
+}

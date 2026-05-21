@@ -1,0 +1,13 @@
+[package]
+name = "aveg-runtime"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Safe API Layer for AVEG"
+
+[dependencies]
+aveg-kernel = { path = "../aveg-kernel" }
+aveg-proto = { path = "../aveg-proto" }
+tracing = { workspace = true }
+thiserror = { workspace = true }
