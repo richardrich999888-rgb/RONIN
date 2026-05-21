@@ -1,0 +1,14 @@
+[package]
+name = "prism-test"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Integration tests for PRISM with real Dilithium-3 cryptography."
+
+[dependencies]
+prism-types = { path = "../prism-types" }
+prism-core = { path = "../prism-core" }
+prism-crypto = { path = "../prism-crypto" }
+prism-entropy = { path = "../prism-entropy" }
+prism-storage = { path = "../prism-storage" }
+prism-detection = { path = "../prism-detection" }

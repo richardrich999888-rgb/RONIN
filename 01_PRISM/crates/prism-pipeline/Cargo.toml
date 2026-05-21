@@ -1,0 +1,30 @@
+[package]
+name = "prism-pipeline"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "End-to-end content verification pipeline for PRISM: ingest → attest → detect → verify"
+
+[[bin]]
+name = "prism-cli"
+path = "src/main.rs"
+
+[dependencies]
+prism-types = { path = "../prism-types" }
+prism-core = { path = "../prism-core" }
+prism-crypto = { path = "../prism-crypto" }
+prism-entropy = { path = "../prism-entropy" }
+prism-detection = { path = "../prism-detection" }
+prism-storage = { path = "../prism-storage" }
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# JSON serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Minimal HTTP server
+tiny_http = "0.12"
+
+[dev-dependencies]

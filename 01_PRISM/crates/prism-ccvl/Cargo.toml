@@ -1,0 +1,11 @@
+[package]
+name = "prism-ccvl"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CCVL: Cross-Channel Verification Logic — the first solution to the Integrity Clash problem (arXiv 2603.02378)."
+
+# RULE 7: ONLY prism-types + prism-core dependencies
+[dependencies]
+prism-types = { path = "../prism-types" }
+prism-core = { path = "../prism-core" }

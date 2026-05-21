@@ -1,0 +1,27 @@
+[package]
+name = "kairon-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "KAIRON unified end-to-end trust API pipeline"
+
+[[bin]]
+name = "kairon-api"
+path = "src/main.rs"
+
+[dependencies]
+prism-types = { path = "../prism-types" }
+prism-core = { path = "../prism-core" }
+prism-ccvl = { path = "../prism-ccvl" }
+aip-core = { path = "../../../aip/crates/aip-core" }
+aip-crypto = { path = "../../../aip/crates/aip-crypto" }
+
+axum = { version = "0.7.5" , features = ["tokio"]}
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ed25519-dalek = { version = "2.1.1", features = ["rand_core"] }
+rand_core = { version = "0.6", features = ["std"] }
+hex = "0.4.3"
+uuid = { version = "1.8", features = ["v4", "fast-rng"] }

@@ -1,0 +1,23 @@
+[package]
+name = "prism-crypto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cryptographic adapters for PRISM: Dilithium-3 (PQC), SHA3-256, HMAC-VRF."
+
+[dependencies]
+prism-types = { path = "../prism-types" }
+prism-core = { path = "../prism-core" }
+
+# PQC: CRYSTALS-Dilithium (ML-DSA) — NIST Level 3
+pqcrypto-dilithium = "0.5"
+pqcrypto-traits = "0.3"
+
+# Hashing: SHA3-256 (PRISM spec uses SHA3, distinct from AI-QBFT's SHA-256)
+sha3 = "0.10"
+
+# VRF: HMAC-based deterministic VRF (real ECVRF deferred to Phase 3)
+hmac = "0.12"
+
+[dev-dependencies]
+rand = "0.8"

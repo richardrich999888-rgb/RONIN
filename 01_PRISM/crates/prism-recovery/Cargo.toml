@@ -1,0 +1,10 @@
+[package]
+name = "prism-recovery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CRIB+DPRL: Content-Resilient Intrinsic Binding with Distributed Provenance Recovery — survives metadata stripping."
+
+[dependencies]
+prism-types = { path = "../prism-types" }
+prism-core = { path = "../prism-core" }

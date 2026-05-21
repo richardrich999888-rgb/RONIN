@@ -1,0 +1,13 @@
+[package]
+name = "prism-entropy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Entropy computation adapter for PRISM EACD: byte-level entropy, perceptual hashing."
+
+[dependencies]
+prism-types = { path = "../prism-types" }
+prism-core = { path = "../prism-core" }
+
+# SHA3-256 for perceptual hash fallback
+sha3 = "0.10"

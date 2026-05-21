@@ -1,0 +1,9 @@
+[package]
+name = "prism-types"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared types for PRISM — zero external dependencies"
+
+# RULE 7: ZERO external dependencies
+[dependencies]

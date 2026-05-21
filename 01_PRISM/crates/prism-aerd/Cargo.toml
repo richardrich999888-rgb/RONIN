@@ -1,0 +1,10 @@
+[package]
+name = "prism-aerd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "AERD: Adversarial-Entropy Resistance Detection — detects the act of watermark removal."
+
+[dependencies]
+prism-types = { path = "../prism-types" }
+prism-core = { path = "../prism-core" }
