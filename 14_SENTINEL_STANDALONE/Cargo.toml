@@ -1,0 +1,23 @@
+[package]
+name = "sentinel"
+version = "1.0.0"
+edition = "2021"
+authors = ["VANIAN TECHNOLOGIES PRIVATE LIMITED"]
+description = "SENTINEL - Classical Control with Formal Verification (Layer 1)"
+license = "Proprietary"
+repository = "https://github.com/vanian/kairon"
+
+[lib]
+name = "sentinel"
+path = "src/lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+
+[features]
+default = []
+# Enable Z3 SMT solver integration
+z3 = []
+# Enable hardware interrupt support
+hardware-interrupts = []
