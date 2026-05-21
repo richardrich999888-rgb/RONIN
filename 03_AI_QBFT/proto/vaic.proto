@@ -1,0 +1,52 @@
+// AI-QBFT: Verifiable AI Influence Certificate Serialization
+//
+// Per-round cryptographic certificate proving entropy constraint
+// was satisfied during leader selection. Included in every block header (RULE 4).
+
+syntax = "proto3";
+
+package aiqbft.vaic;
+
+option java_package = "com.aiqbft.vaic";
+option go_package = "github.com/aiqbft/proto/vaic";
+
+// Verifiable AI Influence Certificate.
+// Every block includes one. In SAFE mode, alpha_effective is 0.0
+// and entropy_computed equals the maximum for the committee size.
+message VAICProto {
+  // Consensus round this certificate covers.
+  uint64 round = 1;
+  // View number within the round.
+  uint64 view = 2;
+  // Epoch number (reputation scores are epoch-committed).
+  uint64 epoch = 3;
+  // Merkle root of committee member IDs in canonical order.
+  bytes committee_root = 4;        // 32 bytes
+  // Merkle root of reputation scores committed at epoch start.
+  bytes reputation_root = 5;       // 32 bytes
+  // VRF proofs, one per committee member, in committee order.
+  repeated bytes vrf_proofs = 6;
+  // Effective ALPHA used for this round's leader selection.
+  // May be less than configured ALPHA if EBAI reduced it.
+  double alpha_effective = 7;
+  // Shannon entropy of the leader probability distribution.
+  double entropy_computed = 8;
+  // Minimum entropy required: H_max - h_min_delta.
+  double entropy_minimum = 9;
+  // Index of the selected leader in committee's canonical ordering.
+  uint32 leader_index = 10;
+  // Consensus mode at time of certificate generation.
+  // 0 = AI_AUGMENTED, 1 = SAFE
+  uint32 mode = 11;
+  // Dilithium-3 signature over all above fields, by the leader.
+  bytes signature = 12;
+  // ValidatorId of the signer (the leader).
+  bytes signer = 13;
+
+  // ZKP Biometric Proof fields (must round-trip for consistent block hashing)
+  bytes zkp_proof_a = 14;
+  bytes zkp_proof_b = 15;
+  bytes zkp_proof_c = 16;
+  uint64 zkp_public_timestamp = 17;
+  bytes zkp_public_entropy_hash = 18;   // 32 bytes
+}

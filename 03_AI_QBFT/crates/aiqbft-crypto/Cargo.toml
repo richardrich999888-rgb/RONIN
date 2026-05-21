@@ -1,0 +1,31 @@
+[package]
+name = "aiqbft-crypto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cryptographic adapters for AI-QBFT: Dilithium-3 (PQC), VRF, SHA-256, Merkle trees."
+
+[dependencies]
+aiqbft-types = { path = "../aiqbft-types" }
+aiqbft-core = { path = "../aiqbft-core" }
+
+# PQC: CRYSTALS-Dilithium (ML-DSA) — NIST Level 3
+pqcrypto-dilithium = "0.5"
+pqcrypto-traits = "0.3"
+
+# Hashing: SHA-256 for Merkle trees and block hashing
+sha2 = "0.10"
+
+# VRF: We implement a deterministic HMAC-DRBG based VRF for Phase 2.
+# Real ECVRF (RFC 9381) integration deferred to Phase 3 when networking
+# is added and we can properly test cross-node VRF verification.
+hmac = "0.12"
+
+[dev-dependencies]
+ed25519-dalek = "2.2"
+rand = "0.8"
+
+[[bench]]
+name = "pqc_bench"
+harness = false
+path = "benches/pqc_bench.rs"

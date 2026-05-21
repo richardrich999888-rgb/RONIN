@@ -1,0 +1,21 @@
+[package]
+name = "aiqbft-network"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "gRPC network adapter for AI-QBFT."
+
+[dependencies]
+aiqbft-types = { path = "../aiqbft-types" }
+aiqbft-core = { path = "../aiqbft-core" }
+tokio = { version = "1", features = ["full"] }
+tonic = "0.12"
+prost = "0.13"
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+
+[build-dependencies]
+tonic-build = "0.12"
+
+[dev-dependencies]
+tempfile = "3.12"

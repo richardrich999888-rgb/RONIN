@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/aiqbft-types",
+    "crates/aiqbft-core",
+    "crates/aiqbft-test",
+    "crates/aiqbft-crypto",
+    "crates/aiqbft-storage",
+    "crates/aiqbft-infra",
+    "crates/aiqbft-network",
+    "crates/aiqbft-node",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"

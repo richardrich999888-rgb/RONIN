@@ -1,0 +1,10 @@
+[package]
+name = "aiqbft-infra"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Infrastructure adapters for AI-QBFT: ClockPort, NetworkPort, AIServicePort."
+
+[dependencies]
+aiqbft-types = { path = "../aiqbft-types" }
+aiqbft-core = { path = "../aiqbft-core" }

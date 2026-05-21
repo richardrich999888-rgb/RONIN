@@ -1,0 +1,13 @@
+[package]
+name = "aiqbft-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure domain logic for AI-QBFT consensus. ZERO external dependencies beyond aiqbft-types."
+
+# RULE 7: Core depends ONLY on aiqbft-types.
+# No tokio, no serde, no crypto libs. Core uses trait objects from ports.rs.
+[dependencies]
+aiqbft-types = { path = "../aiqbft-types" }
+
+[dev-dependencies]

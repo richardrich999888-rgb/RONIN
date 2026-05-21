@@ -1,0 +1,162 @@
+// AI-QBFT: Consensus Message Serialization
+//
+// Wire format for all consensus messages exchanged between validators.
+// Every message carries a Dilithium-3 signature (RULE 2).
+
+syntax = "proto3";
+
+package aiqbft.consensus;
+
+option java_package = "com.aiqbft.consensus";
+option go_package = "github.com/aiqbft/proto/consensus";
+
+import "vaic.proto";
+
+// ============================================================================
+// Consensus Messages
+// ============================================================================
+
+// Top-level consensus message envelope.
+message ConsensusMessageProto {
+  oneof message {
+    PrePrepareProto pre_prepare = 1;
+    PrepareProto prepare = 2;
+    CommitProto commit = 3;
+    ViewChangeProto view_change = 4;
+    ModeTransitionVoteProto mode_transition_vote = 5;
+  }
+}
+
+// Phase 1: Leader broadcasts proposed block with VAIC.
+message PrePrepareProto {
+  BlockProto block = 1;
+  aiqbft.vaic.VAICProto vaic = 2;
+  // Dilithium-3 signature over block hash (RULE 2).
+  bytes signature = 3;
+}
+
+// Phase 2: Validator confirms block validity.
+message PrepareProto {
+  uint64 height = 1;
+  uint64 view = 2;
+  bytes block_hash = 3;           // 32 bytes
+  bytes validator_id = 4;
+  bytes signature = 5;             // Dilithium-3
+}
+
+// Phase 3: Validator commits to prepared block.
+message CommitProto {
+  uint64 height = 1;
+  uint64 view = 2;
+  bytes block_hash = 3;
+  bytes validator_id = 4;
+  bytes signature = 5;
+}
+
+// Timeout recovery: validator requests view change.
+message ViewChangeProto {
+  uint64 new_view = 1;
+  // Highest prepared certificate, if any.
+  PreparedCertificateProto highest_prepared = 2;
+  bytes validator_id = 3;
+  bytes signature = 4;
+}
+
+// Mode transition vote.
+message ModeTransitionVoteProto {
+  ConsensusMode proposed_mode = 1;
+  uint64 epoch = 2;
+  bytes validator_id = 3;
+  bytes signature = 4;
+}
+
+// ============================================================================
+// Block Types
+// ============================================================================
+
+message BlockProto {
+  BlockHeaderProto header = 1;
+  repeated bytes transactions = 2;
+  CommitCertificateProto commit_certificate = 3;
+}
+
+message BlockHeaderProto {
+  uint64 height = 1;
+  uint64 round = 2;
+  uint64 view = 3;
+  bytes parent_hash = 4;          // 32 bytes
+  bytes state_root = 5;           // 32 bytes
+  bytes transactions_root = 6;    // 32 bytes
+  uint64 timestamp = 7;
+  bytes proposer = 8;             // ValidatorId
+  aiqbft.vaic.VAICProto vaic = 9;             // Always present (RULE 4)
+  ConsensusMode mode = 10;
+  ModeAttestationProto mode_attestation = 11;  // Present only on mode transitions
+}
+
+// ============================================================================
+// Certificates
+// ============================================================================
+
+message PreparedCertificateProto {
+  uint64 height = 1;
+  uint64 view = 2;
+  bytes block_hash = 3;
+  repeated ValidatorSignatureProto prepare_signatures = 4;
+}
+
+message CommitCertificateProto {
+  uint64 height = 1;
+  uint64 view = 2;
+  bytes block_hash = 3;
+  repeated ValidatorSignatureProto commit_signatures = 4;
+}
+
+message ValidatorSignatureProto {
+  bytes validator_id = 1;
+  bytes signature = 2;
+}
+
+// ============================================================================
+// Mode Types
+// ============================================================================
+
+enum ConsensusMode {
+  CONSENSUS_MODE_AI_AUGMENTED = 0;
+  CONSENSUS_MODE_SAFE = 1;
+}
+
+message ModeAttestationProto {
+  ModeTransitionProto transition = 1;
+  bytes evidence = 2;
+  bytes evidence_hash = 3;
+  repeated ValidatorSignatureProto attestation_signatures = 4;
+}
+
+enum TransitionDirectionProto {
+  TRANSITION_DIRECTION_DEGRADATION = 0;
+  TRANSITION_DIRECTION_RECOVERY = 1;
+}
+
+message ModeTransitionProto {
+  TransitionDirectionProto direction = 1;
+  ConsensusMode from_mode = 2;
+  ConsensusMode to_mode = 3;
+  string trigger_reason = 4;
+  uint64 proposed_at_height = 5;
+  uint64 proposed_at_epoch = 6;
+}
+
+// ============================================================================
+// RPC Services
+// ============================================================================
+
+message PushResponseProto {
+  bool success = 1;
+  string error_message = 2;
+}
+
+service Consensus {
+  // Pushes a consensus message to a validator node
+  rpc PushMessage (ConsensusMessageProto) returns (PushResponseProto);
+}
