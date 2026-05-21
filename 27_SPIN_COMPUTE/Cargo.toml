@@ -1,0 +1,29 @@
+[package]
+name = "spin-compute"
+version = "0.1.0"
+edition = "2021"
+authors = ["SYNTRIASS Labs <naga@syntriass.com>"]
+description = "SPIN Computing Paradigm - Rotational State-Based Computation"
+license = "Proprietary"
+repository = "https://github.com/syntriass/spin"
+keywords = ["computing", "spin", "phase-alignment", "rotational-state"]
+categories = ["science", "simulation"]
+
+[lib]
+name = "spin_compute"
+path = "src/lib.rs"
+
+[dependencies]
+# Minimal dependencies - standard library preferred
+thiserror = "1.0"    # Error handling (compile-time, no runtime cost)
+
+[dev-dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[profile.bench]
+inherits = "release"
+debug = true
