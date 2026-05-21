@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIRON | Sovereign Swarm Metrics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg: #05070a;
+            --surface: #0a0e14;
+            --accent-primary: #00f2ff;
+            --accent-secondary: #bc13fe;
+            --text-main: #e0e6ed;
+            --text-dim: #718096;
+            --glow: 0 0 15px rgba(0, 242, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        #glass-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            grid-template-rows: 80px 1fr 200px;
+            gap: 20px;
+            padding: 24px;
+            height: 100%;
+        }
+
+        header {
+            grid-column: 1 / span 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--glow);
+        }
+
+        .status-badge {
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--accent-primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--accent-primary);
+            box-shadow: var(--glow);
+        }
+
+        .main-grid {
+            grid-column: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .sidebar {
+            grid-column: 2;
+            grid-row: 2 / span 2;
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h3 {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .card.stat {
+            justify-content: space-between;
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .console {
+            grid-column: 1;
+            background: #000;
+            border-radius: 12px;
+            padding: 15px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #4ade80;
+            overflow-y: auto;
+            border: 1px solid rgba(74, 222, 128, 0.2);
+        }
+
+        .console p {
+            margin-bottom: 4px;
+            border-left: 2px solid #4ade80;
+            padding-left: 10px;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .progress-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--accent-primary) 0% 99.7%, #1a202c 99.7% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            position: relative;
+        }
+
+        .progress-circle::after {
+            content: '99.7%';
+            width: 130px;
+            height: 130px;
+            background: var(--surface);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="glass-container">
+        <header>
+            <div class="logo">KAIRON</div>
+            <div class="status-badge" id="conn-status">SYSTEM: OPERATIONAL</div>
+        </header>
+
+        <div class="main-grid">
+            <div class="card">
+                <h3>Throughput (Ops/sec)</h3>
+                <canvas id="throughputChart"></canvas>
+            </div>
+            <div class="card stat">
+                <div>
+                    <h3>Connected Agents</h3>
+                    <div class="stat-value" id="agentCount">1,452</div>
+                </div>
+                <div style="height: 100px;">
+                    <canvas id="agentSparkline"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Causal Convergence Rate</h3>
+                <div class="progress-circle"></div>
+                <p style="text-align: center; margin-top: 10px; color: var(--text-dim); font-size: 0.7rem;">Verified by
+                    Sovereign BFT</p>
+            </div>
+            <div class="card">
+                <h3>Network Latency (ms)</h3>
+                <canvas id="latencyChart"></canvas>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <h3>Active Tenants</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="background: rgba(255,255,255,0.03); padding: 10px; border-radius: 8px;">
+                    <div style="font-weight: 700; font-size: 0.9rem;">ENT_ALPHA_9</div>
+                    <div style="font-size: 0.75rem; color: var(--accent-primary);">125,482 Ops Buffered</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.03); padding: 10px; border-radius: 8px;">
+                    <div style="font-weight: 700; font-size: 0.9rem;">GLO_DELTA_4</div>
+                    <div style="font-size: 0.75rem; color: var(--accent-secondary);">18,290 Agents Syncing</div>
+                </div>
+            </div>
+            <h3 style="margin-top: 20px;">System Health</h3>
+            <div style="font-size: 0.85rem; color: var(--text-dim);">
+                CPU (SIMD): <span style="color: #fff;">14%</span><br>
+                VRAM (GPU): <span style="color: #fff;">2.4 GB</span><br>
+                Uptime: <span style="color: #fff;">48d 14h 22m</span>
+            </div>
+        </div>
+
+        <div class="console" id="console">
+            <p>[SYSTEM] KAIRON Multi-Paradigm Orchestrator v5.0 Initialized.</p>
+            <p>[SENTINEL] Temporal proof chain verified for node sf_001_A.</p>
+            <p>[AEGIS] Containment field integrity: 100%.</p>
+            <p>[SOVEREIGN] Stake-weighted quorum achieved for block 4,821,009.</p>
+        </div>
+    </div>
+
+    <script>
+        // Chart.js global defaults
+        Chart.defaults.color = '#718096';
+        Chart.defaults.font.family = 'Outfit';
+
+        const ctxT = document.getElementById('throughputChart').getContext('2d');
+        const throughputChart = new Chart(ctxT, {
+            type: 'line',
+            data: {
+                labels: Array(20).fill(''),
+                datasets: [{
+                    label: 'Ops/sec',
+                    data: Array(20).fill(0).map(() => 300 + Math.random() * 200),
+                    borderColor: '#00f2ff',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(0, 242, 255, 0.05)',
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { display: false },
+                    y: { grid: { color: 'rgba(255,255,255,0.05)' } }
+                }
+            }
+        });
+
+        const ctxL = document.getElementById('latencyChart').getContext('2d');
+        const latencyChart = new Chart(ctxL, {
+            type: 'line',
+            data: {
+                labels: Array(20).fill(''),
+                datasets: [{
+                    label: 'ms',
+                    data: Array(20).fill(0).map(() => 8 + Math.random() * 4),
+                    borderColor: '#bc13fe',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(188, 19, 254, 0.05)',
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { display: false },
+                    y: { grid: { color: 'rgba(255,255,255,0.05)' } }
+                }
+            }
+        });
+
+        // Loop animation
+        setInterval(() => {
+            // Throughput update
+            throughputChart.data.datasets[0].data.shift();
+            throughputChart.data.datasets[0].data.push(300 + Math.random() * 200);
+            throughputChart.update('none');
+
+            // Latency update
+            latencyChart.data.datasets[0].data.shift();
+            latencyChart.data.datasets[0].data.push(8 + Math.random() * 4);
+            latencyChart.update('none');
+
+            // Agent count update
+            const count = parseInt(document.getElementById('agentCount').innerText.replace(',', ''));
+            document.getElementById('agentCount').innerText = (count + (Math.random() > 0.5 ? 1 : -1)).toLocaleString();
+
+            // Console update
+            if (Math.random() > 0.7) {
+                const logs = [
+                    '[CHRONO] Merged lattice delta from tenant GLO_DELTA_4.',
+                    '[SENTINEL] Provable Execution Bound verified: 2ms.',
+                    '[MESH] Swarm pattern recognized: Optimal Entanglement.',
+                    '[SAP] Outbound sync complete for record MAT_8829.',
+                    '[STRIPE] Metered usage reported: 14.5k operations.'
+                ];
+                const p = document.createElement('p');
+                p.innerText = `[${new Date().toLocaleTimeString()}] ${logs[Math.floor(Math.random() * logs.length)]}`;
+                const consoleDiv = document.getElementById('console');
+                consoleDiv.appendChild(p);
+                consoleDiv.scrollTop = consoleDiv.scrollHeight;
+                if (consoleDiv.children.length > 20) consoleDiv.removeChild(consoleDiv.children[0]);
+            }
+        }, 1000);
+    </script>
+</body>
+
+</html>

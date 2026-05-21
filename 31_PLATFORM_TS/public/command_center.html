@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIRON | Galactic Command Center</title>
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-purple: #bc13fe;
+            --bg-dark: #050505;
+            --panel-bg: rgba(20, 20, 30, 0.8);
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg-dark);
+            color: white;
+            font-family: 'Inter', 'Outfit', sans-serif;
+            overflow: hidden;
+        }
+
+        #header {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 1px solid var(--neon-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        #grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            height: calc(100vh - 80px);
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        .panel:hover {
+            border-color: var(--neon-blue);
+        }
+
+        .panel-title {
+            font-size: 0.8rem;
+            color: var(--neon-purple);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .vitals {
+            font-size: 2rem;
+            font-weight: 100;
+            color: white;
+        }
+
+        .vitals span {
+            font-size: 0.8rem;
+            opacity: 0.5;
+            margin-left: 5px;
+        }
+
+        #canvas-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+        }
+
+        .status-tag {
+            padding: 4px 10px;
+            background: var(--neon-blue);
+            color: black;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header">
+        <div class="logo">KAIRON // COMMAND</div>
+        <div class="status-tag">SYSTEM STATUS: OPTIMAL (CRI 2025)</div>
+    </div>
+
+    <div id="grid">
+        <div class="panel" id="astro">
+            <div class="panel-title">ASTRO-MINING CLUSTER</div>
+            <div class="vitals">MARS-L1 <span>ZONE</span></div>
+            <div style="margin-top: 20px; color: var(--neon-blue);">LATENCY: 340s (DTN MESH)</div>
+            <div style="font-size: 0.8rem; opacity: 0.6;">AUTONOMOUS SWARMS: 4,882</div>
+        </div>
+
+        <div class="panel" id="energy">
+            <div class="panel-title">PLANETARY ENERGY GRID</div>
+            <div class="vitals">88.4 <span>GW</span></div>
+            <div style="margin-top: 20px; color: #00ff88;">STABILITY: 99.98%</div>
+            <div style="font-size: 0.8rem; opacity: 0.6;">RENEWABLE PENETRATION: 94%</div>
+        </div>
+
+        <div class="panel" id="bio">
+            <div class="panel-title">SYNTHETIC BIO-SWARMS</div>
+            <div class="vitals">12.4M <span>NODES</span></div>
+            <div style="margin-top: 20px; color: var(--neon-purple);">CAUSAL DENSITY: 0.9q</div>
+            <div style="font-size: 0.8rem; opacity: 0.6;">BIO-SIGNALING STABLE</div>
+        </div>
+
+        <div class="panel" id="nano">
+            <div class="panel-title">MOLECULAR ASSEMBLERS</div>
+            <div class="vitals">1.5B <span>BONDS/S</span></div>
+            <div style="margin-top: 20px; color: #ffae00;">PRECISION: 0.1nm (AO)</div>
+            <div style="font-size: 0.8rem; opacity: 0.6;">PICO-SCALE SYNC ACTIVE</div>
+        </div>
+    </div>
+
+    <canvas id="canvas-bg"></canvas>
+
+    <script type="module">
+        // Basic animated background to simulate the "Causal Mesh"
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.onresize = resize;
+        resize();
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = 'rgba(0, 242, 255, 0.05)';
+            ctx.lineWidth = 1;
+
+            for (let i = 0; i < canvas.width; i += 50) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i, canvas.height);
+                ctx.stroke();
+            }
+            for (let i = 0; i < canvas.height; i += 50) {
+                ctx.beginPath();
+                ctx.moveTo(0, i);
+                ctx.lineTo(canvas.width, i);
+                ctx.stroke();
+            }
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+
+</html>
