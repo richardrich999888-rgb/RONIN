@@ -1,0 +1,17 @@
+[package]
+name = "kairon-crosstest"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Cross-system integration tests: AI-QBFT × PRISM shared cryptographic foundation"
+
+[dependencies]
+# AI-QBFT crates
+aiqbft-types = { path = "../ai-qbft/crates/aiqbft-types" }
+aiqbft-core = { path = "../ai-qbft/crates/aiqbft-core" }
+aiqbft-crypto = { path = "../ai-qbft/crates/aiqbft-crypto" }
+
+# PRISM crates
+prism-types = { path = "../prism/crates/prism-types" }
+prism-core = { path = "../prism/crates/prism-core" }
+prism-crypto = { path = "../prism/crates/prism-crypto" }
